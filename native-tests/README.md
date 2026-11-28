@@ -12,7 +12,7 @@ journeys, including selected native sharing and HCP interactions.
 - Maestro CLI
 - Android emulator or iOS Simulator
 
-All three examples use Capacitor 8.6.2 with compatible plugin releases. Assets
+All three examples use Capacitor 8.6.3 with compatible plugin releases. Assets
 keeps its independent major 3 and Barcode Scanner uses major 3. New iOS projects
 use Swift Package Manager. For an existing Capacitor 7 native project, back up
 your changes, install the updated dependencies, then run `npx cap migrate` and
