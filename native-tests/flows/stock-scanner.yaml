@@ -60,6 +60,13 @@ appId: com.meteor.examples.stockscanner
     commands:
       - tapOn: "Open navigation"
 - tapOn: "Inventory"
+# The persistent update reminder can cover the input at the bottom of the WebView.
+- scrollUntilVisible:
+    element:
+      text: "Manual SKU"
+    direction: DOWN
+    centerElement: true
+    timeout: 10000
 - tapOn: "Manual SKU"
 - inputText: ${output.nativeSku}
 - hideKeyboard

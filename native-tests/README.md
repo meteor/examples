@@ -216,6 +216,10 @@ node native-tests/scripts/record-showcase.js \
   --output-dir="$NATIVE_SHOWCASE_OUTPUT_DIR"
 ```
 
-Restore the regular tagline after recording. Do not relaunch between the client
-change and the capture: launch consumes the pending bundle before the Install
-action can be shown.
+Do not relaunch between the client change and the install: launch can consume
+the pending bundle before the Install action is shown. After the updated tagline
+appears, stop and relaunch the app without clearing its state. Check that the
+updated tagline and **Play vs CPU** still appear. Then restore the original
+source, wait for the next update, install it, and verify **Connect four meteors
+before your rival.** The same sequence works with an Android device and
+`--platform android`.
