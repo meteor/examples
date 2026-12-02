@@ -152,6 +152,10 @@ export async function applyHcpUpdate(
   reloadPage = () => globalThis.window?.location.reload(),
   consent = hcpReloadConsent
 ) {
+  if (globalThis.window?.Capacitor?.getPlatform?.() === 'electron' && consent.release()) {
+    // Meteor retries the held migration and switches the desktop bundle when ready.
+    return;
+  }
   if (bridge?.switchToPendingVersion) {
     consent.release({ retry: false });
     await new Promise((resolve, reject) => {

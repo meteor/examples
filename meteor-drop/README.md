@@ -64,6 +64,12 @@ npm run run:native:meteor-drop -- ios
 npm run run:native:meteor-drop -- android
 ```
 
+For Electron, use `npm run run:native:meteor-drop -- electron` with the
+[desktop checkout](../native-tests/README.md#run-or-package-a-desktop-app).
+In a wide window the board sits beside the players and turn indicator.
+Click a column or focus it and press Enter or Space. **Return to Play** lets
+you leave a running match and resume it from the home screen.
+
 The native runner installs fresh archives of `@meteorjs/capacitor` and
 `@meteorjs/rspack` from your checkout without changing `package.json` or
 `package-lock.json`. Rerun it after editing either checkout npm package.

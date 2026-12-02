@@ -13,7 +13,7 @@ export function AppShell({ view, onNavigate, children, connection }) {
   const showNavigation = view !== 'match';
 
   return (
-    <Page className="app-shell" pageContent={false}>
+    <Page className="app-shell">
       <Navbar
         className="app-shell__navbar"
         title="Meteor Drop"
@@ -27,7 +27,7 @@ export function AppShell({ view, onNavigate, children, connection }) {
         networkStatus={connection.networkStatus}
       />
 
-      <div className="app-shell__layout">
+      <div className={showNavigation ? 'app-shell__layout app-shell__layout--navigation' : 'app-shell__layout'}>
         {showNavigation ? (
           <aside className="app-shell__rail" aria-label="Primary">
             {NAV_ITEMS.map((item) => {

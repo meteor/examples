@@ -554,6 +554,7 @@ export function App() {
               busy={busyAction === 'drop'}
               connected={linkReady}
               onDrop={handleDrop}
+              onReturnToPlay={appInfo.platform === 'electron' ? () => setMatchExitConfirmOpen(true) : undefined}
             />
             {resultGame && !resultSheetOpen ? (
               <section className="match-terminal-actions" aria-label="Finished match actions">

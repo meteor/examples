@@ -54,6 +54,7 @@ export function MatchStage({
   busy,
   connected,
   onDrop,
+  onReturnToPlay,
 }) {
   const playerRole = getPlayerRole(game, playerId);
   const isPlayerTurn = game.status === 'playing' && game.turn === playerRole;
@@ -115,6 +116,11 @@ export function MatchStage({
         </span>
         <strong>{game.moveCount} moves</strong>
       </footer>
+      {onReturnToPlay && game.status === 'playing' && (
+        <button type="button" className="match-stage__return" onClick={onReturnToPlay}>
+          Return to Play
+        </button>
+      )}
     </section>
   );
 }

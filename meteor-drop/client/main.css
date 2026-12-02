@@ -525,6 +525,24 @@ select {
   font-size: 0.78rem;
 }
 
+.match-stage__return {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--meteor-line);
+  border-radius: 6px;
+  background: var(--meteor-surface);
+  color: var(--meteor-teal-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .meteor-board__column-target:hover:enabled {
+    background: rgba(244, 201, 93, 0.18);
+  }
+}
+
 .match-terminal-actions {
   position: fixed;
   right: 0;
@@ -1101,7 +1119,7 @@ select {
 }
 
 @media (min-width: 900px) {
-  .app-shell__layout {
+  .app-shell__layout--navigation {
     grid-template-columns: 11rem minmax(0, 1fr);
   }
 
@@ -1145,25 +1163,55 @@ select {
   }
 
   .play-home__hero {
-    grid-template-columns: minmax(0, 0.95fr) minmax(24rem, 1.05fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
     align-items: stretch;
   }
 
   .play-home__copy {
-    padding: 2.5rem;
+    padding: clamp(1.25rem, 2.5vw, 2.5rem);
   }
 
   .play-home h1 {
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .live-match-actions {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   }
 
   .match-stage__header h1 {
     font-size: 2.5rem;
   }
 
+  .match-stage {
+    width: min(100%, 64rem);
+    grid-template-columns: minmax(17rem, 0.7fr) minmax(0, 1.3fr);
+    grid-template-areas:
+      "turn board"
+      "players board"
+      "status board"
+      "back board";
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    gap: 1rem 2rem;
+    padding-top: 1rem;
+  }
+
+  .match-stage__header { grid-area: turn; }
+  .match-stage__players { grid-area: players; }
+  .match-stage__footer { grid-area: status; }
+  .match-stage__return { grid-area: back; }
+
+  .meteor-board-frame {
+    grid-area: board;
+    justify-self: center;
+    width: min(100%, max(24rem, calc(115dvh - 11rem)));
+  }
+
   .meteor-drop-art {
     height: 100%;
     max-height: none;
+    background: #10252b;
   }
 
   .match-terminal-actions {
