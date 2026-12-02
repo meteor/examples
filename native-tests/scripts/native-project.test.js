@@ -82,7 +82,7 @@ test('native setup tools are direct dependencies of affected apps', () => {
 
   for (const appName of ['stock-scanner', 'city-issue-reporter', 'meteor-drop']) {
     const pkg = require(path.join('..', '..', appName, 'package.json'));
-    assert.match(pkg.devDependencies['@capacitor/assets'], /^\^3\.0\./);
+    assert.match(pkg.devDependencies['@capacitor/assets'], /^\^4\.0\./);
   }
 });
 

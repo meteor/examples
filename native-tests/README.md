@@ -6,18 +6,18 @@ journeys, including selected native sharing and HCP interactions.
 
 ## Prerequisites
 
-- Meteor checkout with Capacitor 8 support
-- Node.js 22+, JDK 21, Android Studio 2025.2.1+ and Android SDK 36 for Android
-- Xcode 26+ for iOS, with an installed simulator runtime
+- Meteor `capacitor-integration` checkout with Capacitor 9 and support for the packed companion dependency
+- Node.js 24+, JDK 21, Android Studio 2026.1.4+ and Android SDK 37 for Android
+- Xcode 27+ for iOS, with an installed simulator runtime
 - Maestro CLI
 - Android emulator or iOS Simulator
 
-All three examples use Capacitor 8.6.3 with compatible plugin releases. Assets
-keeps its independent major 3 and Barcode Scanner uses major 3. New iOS projects
-use Swift Package Manager. For an existing Capacitor 7 native project, back up
-your changes, install the updated dependencies, then run `npx cap migrate` and
-`npx cap sync`. Review the [Capacitor 8 migration guide](https://capacitorjs.com/docs/updating/8-0).
-The launcher preserves existing native projects and does not migrate them.
+In a fresh checkout the launcher generates Capacitor 9 projects directly,
+including the Swift Package Manager project for iOS. Barcode Scanner and
+the icon generator both use their independent major 4. If you have an
+older generated project with custom native changes, follow the
+[upstream upgrade guide](https://capacitorjs.com/docs/updating/9-0) separately.
+The launcher preserves existing native projects.
 
 Set checkout binary when needed:
 

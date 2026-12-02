@@ -52,11 +52,10 @@ Open `http://localhost:3000`.
 
 ## Run A Native Target
 
-Requires Capacitor 8, Node.js 22+, JDK 21 with Android SDK 36 for Android, and
-Xcode 26+ for iOS. While the Meteor integration is unpublished, use the shared
-[checkout launcher](../native-tests/README.md#run-native-apps), which installs both
-`@meteorjs/capacitor` and `@meteorjs/rspack`. Existing Capacitor 7 projects need
-the [native migration](../native-tests/README.md#prerequisites) before launching.
+Use Node.js 24+, JDK 21 and Android SDK 37 for Android, or Xcode 27+ for iOS.
+The [checkout launcher](../native-tests/README.md#run-native-apps) installs
+the packed `@meteorjs/capacitor` and `@meteorjs/rspack` from the Meteor checkout
+and creates the native project directly from the Capacitor 9 template.
 
 From the repository root:
 

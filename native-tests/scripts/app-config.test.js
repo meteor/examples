@@ -16,7 +16,7 @@ test('configures stock scanner native flow', () => {
   assert.deepEqual(app.iosUsageDescriptions, {
     NSCameraUsageDescription: 'Scan product barcodes for inventory counts.',
   });
-  assert.match(app.sourceDir, /examples\/stock-scanner$/);
+  assert.equal(app.sourceDir, path.resolve(__dirname, '../..', 'stock-scanner'));
   assert.match(app.flowPath, /native-tests\/flows\/stock-scanner\.yaml$/);
   assert.match(app.showcaseFlowPath, /native-tests\/flows\/showcase\/stock-scanner\.yaml$/);
   assert.equal(app.mediaSlug, 'stock-scanner');
@@ -27,7 +27,7 @@ test('configures civic snap native flow', () => {
   const app = getAppConfig('city-issue-reporter');
   assert.equal(app.appId, 'com.meteor.examples.civicsnap');
   assert.equal(app.appName, 'Civic Snap');
-  assert.match(app.sourceDir, /examples\/city-issue-reporter$/);
+  assert.equal(app.sourceDir, path.resolve(__dirname, '../..', 'city-issue-reporter'));
   assert.match(app.flowPath, /native-tests\/flows\/city-issue-reporter\.yaml$/);
   assert.match(app.showcaseFlowPath, /native-tests\/flows\/showcase\/city-issue-reporter\.yaml$/);
   assert.equal(app.mediaSlug, 'city-issue-reporter');
