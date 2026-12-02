@@ -47,6 +47,8 @@ checkout and installs them without saving tarball paths. A registry-only
 install does not supply the desktop bridge. The app locks Capacitor 9.0.0
 and the Capawesome adapter 0.2.3; its `electron/` project locks Electron
 45.6.0 and uses the existing app icon. No mobile SDK is required for Electron.
+To run Android or iOS with this same checkout, set
+`METEOR_CAPACITOR_BRANCH=capacitor-electron` for the mobile launcher.
 
 After the launcher has installed the checkout packages, the normal Meteor
 commands work from the app directory. For example:
@@ -64,7 +66,8 @@ The ZIP is in `../stock-dist/electron/`. Deploy the server separately at
 the URL passed to `--server` (HTTP on loopback also works for a local test).
 Include `web.browser` in `--platforms=electron,web.browser` if the same
 deployment should also serve a browser client at `/`.
-For a backend-only build, use `--server-only`. Keep `.meteor/.id`,
+For a backend-only build from the same source, run
+`"$METEOR_BIN" build ../stock-server --platforms=electron --server-only`. Keep `.meteor/.id`,
 `meteor.electron` and the tracked `electron/` files with the backend source
 so it can serve compatible renderer updates. Desktop HCP uses the existing
 update dialog; Fast Refresh only applies to direct-server development.

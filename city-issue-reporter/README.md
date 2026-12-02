@@ -92,7 +92,7 @@ the published versions in the manifest and lockfile.
 
 | Command | What it does |
 |---|---|
-| `npm run run:native:civic-snap -- <ios\|android>` (repository root) | Prepare and launch the full native target |
+| `npm run run:native:civic-snap -- <ios\|android\|electron>` (repository root) | Prepare and launch the native target |
 | `npm start` | Start the Meteor app |
 | `npm test` | Run Mocha integration tests in watch mode |
 | `npm run test:headless` | Run Mocha integration tests once for CI |
