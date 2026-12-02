@@ -43,8 +43,9 @@ const browserAppInfo = {
   native: false,
 };
 
-function useWideNavigation() {
-  const [wide, setWide] = useState(
+function usePanelNavigation() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [wideNavigation, setWideNavigation] = useState(
     () => globalThis.matchMedia?.('(min-width: 1024px)').matches || false
   );
 
@@ -52,13 +53,16 @@ function useWideNavigation() {
     const query = globalThis.matchMedia?.('(min-width: 1024px)');
     if (!query) return undefined;
 
-    const update = (event) => setWide(event.matches);
-    setWide(query.matches);
+    const update = (event) => {
+      setWideNavigation(event.matches);
+      setMenuOpen(false);
+    };
+    setWideNavigation(query.matches);
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
 
-  return wide;
+  return { wideNavigation, menuOpen, setMenuOpen };
 }
 
 export default function App() {
@@ -66,8 +70,7 @@ export default function App() {
   const draftReportIdRef = useRef(null);
   const submittingRef = useRef(false);
   const [view, setView] = useState('home');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const wideNavigation = useWideNavigation();
+  const { wideNavigation, menuOpen, setMenuOpen } = usePanelNavigation();
   const [selectedReportId, setSelectedReportId] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [location, setLocation] = useState(null);
@@ -297,11 +300,12 @@ export default function App() {
   }
 
   return (
-    <F7App name="Civic Snap" theme="auto">
+    <F7App name="Civic Snap" theme="auto" className={wideNavigation ? 'no-swipe-panel' : undefined}>
       <AppMenu
         currentView={view}
         opened={menuOpen}
         persistent={wideNavigation}
+        onOpen={() => setMenuOpen(true)}
         onClose={() => setMenuOpen(false)}
         onNavigate={navigate}
       />

@@ -1312,8 +1312,13 @@ button.button.button-quiet {
   }
 
   .capture-actions {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   }
+
+  .capture-actions .button {
+    white-space: normal;
+  }
+
   .page-intro {
     padding: 30px 24px 14px;
   }
@@ -1372,6 +1377,15 @@ button.button.button-quiet {
 }
 
 @media (min-width: 1024px) {
+  .app-menu {
+    /* Keep the same Framework7 drawer mounted so an in-flight close can release its backdrop. */
+    display: block !important;
+  }
+
+  .main-view {
+    margin-left: var(--f7-panel-width);
+  }
+
   .navbar-menu-link {
     visibility: hidden;
   }

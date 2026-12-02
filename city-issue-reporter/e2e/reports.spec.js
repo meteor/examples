@@ -66,10 +66,12 @@ test.describe('Civic Snap', () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     const cards = page.locator('.report-card');
-    const first = await cards.nth(0).boundingBox();
-    const second = await cards.nth(1).boundingBox();
-    expect(second.y).toBe(first.y);
-    expect(second.x).toBeGreaterThan(first.x + first.width);
+    await expect(page.getByRole('navigation', { name: 'Application navigation' })).toBeVisible();
+    await expect.poll(() => cards.evaluateAll(([first, second]) => {
+      const left = first.getBoundingClientRect();
+      const right = second.getBoundingClientRect();
+      return right.top === left.top && right.left > left.right;
+    })).toBe(true);
   });
 
   test('keeps reports task-first and moves technical controls into system information', async ({ page }) => {
@@ -155,19 +157,29 @@ test.describe('Civic Snap', () => {
     await expect(previewUpdate).toBeFocused();
   });
 
-  test('adapts persistent panel when viewport changes orientation', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.reload();
-    await expect(page.getByRole('link', { name: 'System information' })).toBeVisible();
+  for (const drawerState of ['open', 'closing']) {
+    test(`restores the sidebar when the drawer is ${drawerState} during a resize`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.reload();
+      const sidebar = page.getByRole('navigation', { name: 'Application navigation' });
+      await expect(sidebar.getByRole('link', { name: 'System information' })).toBeVisible();
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('.app-menu')).not.toHaveClass(/panel-(in|out)/);
-    await expectTouchTarget(page.getByRole('link', { name: 'Open navigation' }));
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.locator('.app-menu')).toBeHidden();
+      const openNavigation = page.getByRole('link', { name: 'Open navigation' });
+      await expectTouchTarget(openNavigation);
+      await openNavigation.click();
+      const drawer = page.getByRole('dialog', { name: 'Application navigation' });
+      await expect(drawer.getByRole('link', { name: 'System information' })).toBeVisible();
+      if (drawerState === 'closing') await drawer.getByRole('link', { name: 'Reports' }).click();
 
-    await page.getByRole('link', { name: 'Open navigation' }).click();
-    await expect(page.locator('.app-menu')).toHaveClass(/panel-in/);
-    await expect(page.getByRole('link', { name: 'System information' })).toBeVisible();
-  });
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await expect(sidebar).toBeVisible();
+      await expect(page.locator('.main-view')).not.toHaveAttribute('inert', '');
+      await page.getByRole('button', { name: 'New report' }).click();
+      await expect(page.getByLabel('Issue title')).toBeVisible();
+    });
+  }
 
   for (const viewport of [
     { name: 'narrow phone', width: 360, height: 640 },
@@ -196,7 +208,7 @@ test.describe('Civic Snap', () => {
         const menu = page.locator('.app-menu');
         await expect(page.getByRole('link', { name: 'System information' })).toBeVisible();
         await expect(menu).toHaveCSS('width', '288px');
-        await expect(menu).toHaveClass(/panel-in-breakpoint/);
+        await expect(menu).toHaveRole('navigation');
         const view = await page.locator('.main-view').boundingBox();
         expect(view.x).toBe(288);
         expect(view.x + view.width).toBeLessThanOrEqual(viewport.width);
@@ -215,6 +227,14 @@ test.describe('Civic Snap', () => {
     await page.getByRole('button', { name: 'Attach photo' }).click();
     await (await picker).setFiles('public/images/neighborhood-field.jpg');
     await expect(page.getByText('Photo attached')).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.getByRole('navigation', { name: 'Application navigation' })).toBeVisible();
+    const locationButton = page.getByRole('button', { name: 'Use current location' });
+    await expect.poll(() => locationButton.evaluate((button) => {
+      const contents = document.createRange();
+      contents.selectNodeContents(button);
+      return contents.getBoundingClientRect().right <= button.getBoundingClientRect().right;
+    })).toBe(true);
     await page.getByRole('button', { name: 'Submit report' }).click();
     await expect(page.locator('.status-badge').getByText('Submitted', { exact: true })).toBeVisible();
     await expect(page.getByAltText('Attached report evidence')).toBeVisible();
