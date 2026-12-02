@@ -27,6 +27,48 @@ export METEOR_BIN="$METEOR_CHECKOUT/meteor"
 export PATH="$METEOR_CHECKOUT:$PATH"
 ```
 
+## Run or package a desktop app
+
+Use the examples branch `feat/capacitor-desktop-examples` and the Meteor
+checkout on `capacitor-electron`. The qualified host is macOS arm64.
+From the examples repository root:
+
+```sh
+export METEOR_CHECKOUT=/path/to/desktop-enabled/meteor
+export METEOR_BIN="$METEOR_CHECKOUT/meteor"
+npm run run:native:stock-scanner -- electron
+npm run run:native:civic-snap -- electron
+npm run run:native:meteor-drop -- electron
+```
+
+Run one command at a time, or pass `-- --port 3100` to use another port.
+The launcher packs `@meteorjs/capacitor` and `@meteorjs/rspack` from the
+checkout and installs them without saving tarball paths. A registry-only
+install does not supply the desktop bridge. The app locks Capacitor 9.0.0
+and the Capawesome adapter 0.2.3; its `electron/` project locks Electron
+45.6.0 and uses the existing app icon. No mobile SDK is required for Electron.
+
+After the launcher has installed the checkout packages, the normal Meteor
+commands work from the app directory. For example:
+
+```sh
+cd stock-scanner
+"$METEOR_BIN" run electron
+# Or load the development server directly for React Fast Refresh:
+METEOR_CAPACITOR_MODE=livereload "$METEOR_BIN" run capacitor:electron
+# Build the desktop ZIP and the server for your deployment:
+"$METEOR_BIN" build ../stock-dist --platforms=electron --server=https://stock.example.org
+```
+
+The ZIP is in `../stock-dist/electron/`. Deploy the server separately at
+the URL passed to `--server` (HTTP on loopback also works for a local test).
+Include `web.browser` in `--platforms=electron,web.browser` if the same
+deployment should also serve a browser client at `/`.
+For a backend-only build, use `--server-only`. Keep `.meteor/.id`,
+`meteor.electron` and the tracked `electron/` files with the backend source
+so it can serve compatible renderer updates. Desktop HCP uses the existing
+update dialog; Fast Refresh only applies to direct-server development.
+
 ## Run Web Checks
 
 ```sh

@@ -73,8 +73,10 @@ the compatible fallback. Hosts that meet the requirement can keep `uws` enabled.
 Official Meteor applications built with Capacitor, native plugins, HCP, and Maestro-tested mobile flows.
 
 These examples declare Meteor 3.6.1 as their release baseline. Native targets
-require the local Meteor checkout with the unpublished Capacitor integration;
-see each app's README for the shared runner.
+require a local Meteor checkout with the unpublished Capacitor integration.
+All three can also run in a resizable Electron window using the experimental
+[desktop checkout and launcher](./native-tests/README.md#run-or-package-a-desktop-app).
+The desktop renderer connects to the same Meteor backend as the other clients.
 
 #### Meteor Drop
 - Repository: [meteor/examples/meteor-drop](./meteor-drop)

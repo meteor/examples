@@ -36,6 +36,7 @@
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.0.0",
+    "@capawesome/capacitor-electron": "0.2.3",
     "@meteorjs/capacitor": "^0.2.0-alpha.1",
     "@meteorjs/rspack": "^3.0.0",
     "@playwright/test": "^1.50.0",
@@ -47,6 +48,7 @@
     "@swc/core": "^1.16.2",
     "@tailwindcss/postcss": "^4.3.3",
     "oxlint": "^1.56.0",
+    "parse5": "7.3.0",
     "postcss": "^8.5.20",
     "postcss-load-config": "^6.0.1",
     "postcss-loader": "^8.2.1",
