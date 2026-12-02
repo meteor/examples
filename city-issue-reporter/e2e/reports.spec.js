@@ -63,6 +63,13 @@ test.describe('Civic Snap', () => {
       scrollWidth: document.documentElement.scrollWidth,
     }));
     expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const cards = page.locator('.report-card');
+    const first = await cards.nth(0).boundingBox();
+    const second = await cards.nth(1).boundingBox();
+    expect(second.y).toBe(first.y);
+    expect(second.x).toBeGreaterThan(first.x + first.width);
   });
 
   test('keeps reports task-first and moves technical controls into system information', async ({ page }) => {
@@ -118,7 +125,7 @@ test.describe('Civic Snap', () => {
     await expect(page.getByText('DDP status: offline')).toBeVisible();
     await expect(page.locator('.ddp-card')).toContainText('Live report sync paused.');
     await expect(page.locator('.system-update-block')).toContainText(
-      'Ready to check for mobile updates.'
+      'Ready to check for app updates.'
     );
 
     await page.getByRole('button', { name: 'Reconnect now' }).click();
@@ -189,23 +196,28 @@ test.describe('Civic Snap', () => {
         const menu = page.locator('.app-menu');
         await expect(page.getByRole('link', { name: 'System information' })).toBeVisible();
         await expect(menu).toHaveCSS('width', '288px');
-        await expect(page.locator('.main-view')).toHaveCSS(
-          'transform',
-          'matrix(1, 0, 0, 1, 288, 0)'
-        );
+        await expect(menu).toHaveClass(/panel-in-breakpoint/);
+        const view = await page.locator('.main-view').boundingBox();
+        expect(view.x).toBe(288);
+        expect(view.x + view.width).toBeLessThanOrEqual(viewport.width);
       }
     });
   }
 
-  test('creates and submits report with mocked location', async ({ page }) => {
+  test('submits a report with a local photo and a permitted location', async ({ page }) => {
     await page.getByRole('button', { name: 'New report' }).click();
     await page.getByLabel('Issue title').fill('Broken light by station');
     await page.getByLabel('Description').fill('Streetlight is out near the bike parking.');
     await page.getByLabel('Category').selectOption('Streetlight');
     await page.getByRole('button', { name: 'Use current location' }).click();
     await expect(page.getByText(/40.4168/)).toBeVisible();
+    const picker = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Attach photo' }).click();
+    await (await picker).setFiles('public/images/neighborhood-field.jpg');
+    await expect(page.getByText('Photo attached')).toBeVisible();
     await page.getByRole('button', { name: 'Submit report' }).click();
     await expect(page.locator('.status-badge').getByText('Submitted', { exact: true })).toBeVisible();
+    await expect(page.getByAltText('Attached report evidence')).toBeVisible();
   });
 
   test('submits a report only once when the action is tapped repeatedly', async ({ page }) => {

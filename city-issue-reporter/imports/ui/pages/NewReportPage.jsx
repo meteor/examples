@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Block, List, Page } from 'framework7-react';
 import { REPORT_CATEGORIES } from '../../api/reports/schema';
 import AccessibleListInput from '../components/AccessibleListInput';
@@ -10,6 +10,8 @@ export default function NewReportPage({
   location,
   message,
   photoStatus,
+  readingPhoto,
+  useFilePicker,
   submitting,
   onChange,
   onUseLocation,
@@ -17,6 +19,7 @@ export default function NewReportPage({
   onSubmit,
   onBack,
 }) {
+  const fileInput = useRef(null);
   return (
     <Page name="new-report">
       <AppNavbar
@@ -25,7 +28,7 @@ export default function NewReportPage({
         onBack={onBack}
         actionLabel="Submit current report"
         actionText="Send"
-        actionDisabled={submitting}
+        actionDisabled={submitting || readingPhoto}
         onAction={onSubmit}
       />
       <div className="page-width form-page-width">
@@ -84,7 +87,8 @@ export default function NewReportPage({
                 onChange={(event) => onChange({ description: event.target.value })}
               />
             </List>
-
+          </div>
+          <div className="form-stack">
             <div className="form-section-heading evidence-heading">
               <span>2</span>
               <div><strong>Field evidence</strong><small>Add context from where you are</small></div>
@@ -102,6 +106,20 @@ export default function NewReportPage({
               </div>
             )}
 
+            {useFilePicker && (
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/*"
+                aria-label="Report photo"
+                hidden
+                onChange={(event) => {
+                  const [file] = event.target.files;
+                  event.target.value = '';
+                  if (file) onAttachPhoto(file);
+                }}
+              />
+            )}
             <div className="capture-actions">
               <TouchButton
                 className="button button-outline button-large"
@@ -114,7 +132,8 @@ export default function NewReportPage({
               <TouchButton
                 className="button button-outline button-large"
                 aria-label="Attach photo"
-                onPress={onAttachPhoto}
+                disabled={readingPhoto || submitting}
+                onPress={() => useFilePicker ? fileInput.current.click() : onAttachPhoto()}
               >
                 <span className="action-mark" aria-hidden="true">CAM</span>
                 Attach photo
@@ -128,7 +147,7 @@ export default function NewReportPage({
             <TouchButton
               className="button button-fill button-large submit-report-button"
               aria-label="Submit report"
-              disabled={submitting}
+              disabled={submitting || readingPhoto}
               onPress={onSubmit}
             >
               {submitting ? 'Sending report...' : 'Submit report'}

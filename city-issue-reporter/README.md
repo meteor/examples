@@ -61,6 +61,13 @@ npm run run:native:civic-snap -- ios
 npm run run:native:civic-snap -- android
 ```
 
+For Electron, use `npm run run:native:civic-snap -- electron` with the
+[desktop checkout](../native-tests/README.md#run-or-package-a-desktop-app).
+Wide windows keep navigation beside the report queue. Attach an image from
+disk and use the renderer's location permission if available; a report can
+also be submitted with a landmark in the description. Scheduled reminders
+require the mobile notifications plugin.
+
 Meteor options go after a second separator. Native environment variables pass
 through unchanged:
 

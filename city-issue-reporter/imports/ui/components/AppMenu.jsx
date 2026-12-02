@@ -15,17 +15,15 @@ export default function AppMenu({ currentView, onClose, onNavigate, opened, pers
     <Panel
       left
       reveal
-      swipe={!persistent}
+      visibleBreakpoint={1024}
+      swipe
       opened={opened}
-      backdrop={!persistent}
       className="app-menu"
       role={persistent ? undefined : 'dialog'}
       aria-modal={persistent ? undefined : 'true'}
       aria-label={persistent ? undefined : 'Application navigation'}
       closeByBackdropClick
-      onPanelClosed={() => {
-        if (!persistent) onClose();
-      }}
+      onPanelClosed={onClose}
     >
       <View>
         <Page>

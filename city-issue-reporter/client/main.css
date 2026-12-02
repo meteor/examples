@@ -65,6 +65,7 @@ textarea {
 }
 
 .page-content {
+  container: page / inline-size;
   box-sizing: border-box;
   padding-bottom: max(32px, calc(20px + env(safe-area-inset-bottom, 0px)));
   scroll-padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
@@ -729,6 +730,8 @@ button.button:disabled {
 }
 
 .form-surface {
+  display: grid;
+  gap: 14px;
   margin: 12px 16px;
   padding: 0;
 }
@@ -1277,7 +1280,40 @@ button.button.button-quiet {
   }
 }
 
-@media (min-width: 768px) {
+@container page (min-width: 720px) {
+  .page-width {
+    width: min(100%, 1160px);
+  }
+
+  .report-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    margin-inline: 24px;
+  }
+
+  .report-list .report-card {
+    margin: 0;
+  }
+
+  .report-list > ul {
+    grid-column: 1 / -1;
+  }
+
+  .form-page-width {
+    max-width: 1060px;
+  }
+
+  .form-page-width .form-surface {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .capture-actions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  }
   .page-intro {
     padding: 30px 24px 14px;
   }
