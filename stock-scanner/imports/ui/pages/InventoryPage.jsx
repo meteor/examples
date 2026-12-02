@@ -66,22 +66,24 @@ export default function InventoryPage({
           </Box>
         </Box>
 
-        <ScannerPanel
-          manualSku={manualSku}
-          onManualSkuChange={onManualSkuChange}
-          onAddSku={onAddSku}
-          onScanBarcode={onScanBarcode}
-          busy={busy}
-        />
-
-        {!ready && <Alert severity="info">Inventory syncing</Alert>}
-
-        <InventoryList
-          items={items}
-          lowStockOnly={lowStockOnly}
-          onToggleLowStock={onToggleLowStock}
-          onSelect={onSelect}
-        />
+        <div className="inventory-workspace">
+          <ScannerPanel
+            manualSku={manualSku}
+            onManualSkuChange={onManualSkuChange}
+            onAddSku={onAddSku}
+            onScanBarcode={onScanBarcode}
+            busy={busy}
+          />
+          <Stack spacing={2.25} minWidth={0}>
+            {!ready && <Alert severity="info">Inventory syncing</Alert>}
+            <InventoryList
+              items={items}
+              lowStockOnly={lowStockOnly}
+              onToggleLowStock={onToggleLowStock}
+              onSelect={onSelect}
+            />
+          </Stack>
+        </div>
       </Stack>
     </Container>
   );

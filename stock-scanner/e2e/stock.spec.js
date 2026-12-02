@@ -142,8 +142,13 @@ test.describe('Stock Scanner', () => {
   }
 
   test('adds scanned SKU, edits details, filters low stock, and shares summary', async ({ page }) => {
-    await page.getByRole('textbox', { name: 'Manual SKU' }).fill('SKU-E2E-1');
-    await page.getByRole('button', { name: 'Add manual SKU' }).click();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const scan = await page.locator('.scan-panel').boundingBox();
+    const queue = await page.locator('.inventory-panel').boundingBox();
+    expect(scan.x + scan.width).toBeLessThan(queue.x);
+    const sku = page.getByRole('textbox', { name: 'Manual SKU' });
+    await sku.fill('SKU-E2E-1');
+    await sku.press('Enter');
 
     await expect(page.getByText('SKU SKU-E2E-1')).toBeVisible();
     await page.getByRole('button', { name: 'Open SKU-E2E-1' }).click();
@@ -153,9 +158,10 @@ test.describe('Stock Scanner', () => {
     await page.getByLabel('Minimum stock').fill('6');
     await page.getByRole('button', { name: 'Save product' }).click();
 
-    await expect(page.getByText('Front counter scanner tape')).toBeVisible();
+    const savedItem = page.getByRole('button', { name: 'Open SKU-E2E-1' });
+    await expect(savedItem).toContainText('Front counter scanner tape');
     await page.getByRole('button', { name: 'Show low stock' }).click();
-    await expect(page.getByText('Front counter scanner tape')).toBeVisible();
+    await expect(savedItem).toBeVisible();
 
     await page.getByRole('button', { name: 'Share audit' }).click();
     await expect(page.getByText(/Audit summary copied|Share sheet opened|Sharing unavailable/)).toBeVisible();

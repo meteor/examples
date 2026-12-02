@@ -32,8 +32,9 @@ empty technical shell.
   tablets, with a persistent rail on wide tablets and desktop previews.
 - Illustrated shift brief with progress, stock totals, and visible low-stock work.
 - Camera-first scan action, secondary manual entry, and category-aware inventory rows.
-- Barcode scan action that uses `@capacitor/barcode-scanner` on native and a
-  deterministic fallback code on the web.
+- Barcode scanning on supported mobile devices. In Electron, type a SKU or
+  use a keyboard scanner and press Enter. Wide windows put the count form
+  alongside the audit queue.
 - Quantity adjustment and audit methods backed by Meteor methods and MongoDB.
 - Native haptic feedback after successful scan/save actions.
 - Native share sheet for the current stock audit summary, with browser fallback.
@@ -57,6 +58,9 @@ native target.
 npm run run:native:stock-scanner -- ios
 npm run run:native:stock-scanner -- android
 ```
+
+For Electron, use `npm run run:native:stock-scanner -- electron` with the
+[desktop checkout](../native-tests/README.md#run-or-package-a-desktop-app).
 
 Meteor options go after a second separator. Native environment variables pass
 through unchanged:
