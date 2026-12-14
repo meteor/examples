@@ -101,6 +101,34 @@ test.describe('Stock Scanner', () => {
     await expectTouchTarget(page.getByRole('button', { name: 'Preview HCP update' }));
   });
 
+  test('adds a manual SKU with the phone button', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('textbox', { name: 'Manual SKU' }).fill('SKU-TAP-1');
+    await page.getByRole('button', { name: 'Add manual SKU' }).click();
+    await expect(page.getByRole('button', { name: 'Open SKU-TAP-1' })).toBeVisible();
+  });
+
+  test('re-enables manual update checks after a failed request', async ({ page }) => {
+    await openSystemInformation(page);
+    await page.evaluate(() => {
+      let offline = true;
+      window.WebAppLocalServer = {
+        checkForUpdates(resolve, reject) {
+          if (offline) reject(new Error('Update server returned HTTP 503.'));
+          else resolve();
+          offline = false;
+        },
+      };
+    });
+
+    const check = page.getByRole('button', { name: 'Check for update' });
+    await check.click();
+    await expect(page.getByText('Unable to check for updates. Try again.')).toBeVisible();
+    await expect(check).toBeEnabled();
+    await check.click();
+    await expect(page.getByText('You will be prompted here when a new version is ready.')).toBeVisible();
+  });
+
   test('pauses and reconnects DDP from system information', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openSystemInformation(page);
@@ -162,6 +190,7 @@ test.describe('Stock Scanner', () => {
     await expect(savedItem).toContainText('Front counter scanner tape');
     await page.getByRole('button', { name: 'Show low stock' }).click();
     await expect(savedItem).toBeVisible();
+    await expect(savedItem).toContainText('Front counter scanner tape');
 
     await page.getByRole('button', { name: 'Share audit' }).click();
     await expect(page.getByText(/Audit summary copied|Share sheet opened|Sharing unavailable/)).toBeVisible();

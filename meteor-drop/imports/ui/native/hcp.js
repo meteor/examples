@@ -135,16 +135,11 @@ export async function checkForHcpUpdates(
     return { checked: false };
   }
 
-  try {
-    await new Promise((resolve) => {
-      bridge.checkForUpdates(resolve);
-    });
-    const updateReady = await waitForPendingUpdate(plugin, pause);
-    return { checked: true, updateReady };
-  } catch (error) {
-    console.warn('HCP update check failed', error);
-    return { checked: false, error };
-  }
+  await new Promise((resolve, reject) => {
+    bridge.checkForUpdates(resolve, reject);
+  });
+  const updateReady = await waitForPendingUpdate(plugin, pause);
+  return { checked: true, updateReady };
 }
 
 export async function applyHcpUpdate(
