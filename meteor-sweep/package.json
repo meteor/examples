@@ -1,0 +1,58 @@
+{
+  "name": "meteor-sweep",
+  "version": "1.0.0",
+  "private": true,
+  "allowScripts": {
+    "@swc/core": true
+  },
+  "scripts": {
+    "setup:checkout": "node scripts/launch.mjs setup",
+    "start": "node scripts/launch.mjs browser",
+    "desktop": "node scripts/launch.mjs desktop",
+    "android": "node scripts/launch.mjs android",
+    "ios": "node scripts/launch.mjs ios",
+    "package:desktop": "node scripts/launch.mjs build",
+    "package:android": "node scripts/launch.mjs build-android",
+    "package:ios": "node scripts/launch.mjs build-ios",
+    "test": "node --test tests/*.test.mjs",
+    "test:desktop": "node scripts/launch.mjs smoke",
+    "test:mobile": "node scripts/test-mobile.mjs",
+    "e2e:headless": "playwright test"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.29.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "@swc/helpers": "^0.5.23",
+    "lucide-react": "^1.25.0",
+    "meteor-node-stubs": "^1.2.27",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "peerDependencies": {
+    "@meteorjs/tauri": "0.1.0-alpha.0"
+  },
+  "peerDependenciesMeta": {
+    "@meteorjs/tauri": { "optional": true }
+  },
+  "devDependencies": {
+    "@meteorjs/rspack": "3.0.0",
+    "@playwright/test": "1.59.0",
+    "@rsdoctor/rspack-plugin": "^1.6.4",
+    "@rspack/cli": "^2.2.7",
+    "@rspack/core": "^2.2.7",
+    "@rspack/dev-server": "^2.2.1",
+    "@rspack/plugin-react-refresh": "^2.0.2",
+    "@swc/core": "^1.16.2",
+    "@tauri-apps/cli": "2.13.0",
+    "react-refresh": "^0.19.0"
+  },
+  "meteor": {
+    "mainModule": {
+      "client": "client/main.jsx",
+      "server": "server/main.js"
+    },
+    "modern": true,
+    "autoInstallDeps": false
+  }
+}

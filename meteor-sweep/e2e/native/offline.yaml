@@ -1,0 +1,17 @@
+appId: com.meteor.examples.sweep
+---
+# After confirming v2, stop the server. Keep the native app data on disk.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Offline"
+    timeout: 60000
+- tapOn: "Offline"
+- assertVisible: "Tauri ${PLATFORM}"
+- assertVisible: '1\.0\.0'
+- assertVisible: "Disconnected"
+- assertVisible: "v2"
+- assertVisible: "Solo"
+- tapOn: "Close"
+- tapOn: "Scan.*1"
+- assertVisible: "Scan.*0"

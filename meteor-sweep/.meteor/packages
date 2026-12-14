@@ -1,0 +1,13 @@
+meteor-base
+mongo
+check
+ddp-rate-limiter
+standard-minifier-css
+standard-minifier-js
+ecmascript
+static-html
+react-meteor-data
+autoupdate
+reload
+rspack
+tauri
