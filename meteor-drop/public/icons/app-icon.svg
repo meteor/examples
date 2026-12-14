@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">Meteor Drop</title>
+  <desc id="description">Four coral stars connected diagonally under a meteor shower</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101333"/>
+      <stop offset="1" stop-color="#423577"/>
+    </linearGradient>
+    <path id="disc" d="M-2-5H2V-4H4V-2H5V2H4V4H2V5H-2V4H-4V2H-5V-2H-4V-4H-2Z"/>
+    <g id="star">
+      <use xlink:href="#disc" fill="#ba2c4a" stroke="#ffdc72"/>
+      <use xlink:href="#disc" fill="#ff6854" transform="translate(0 -1) scale(.8)"/>
+      <path d="M-1-3H1V-1H3V0H2V1H1V2H-1V1H-2V0H-3V-1H-1Z" fill="#fff3ac"/>
+    </g>
+    <g id="gem">
+      <use xlink:href="#disc" fill="#1780a2"/>
+      <use xlink:href="#disc" fill="#22d6bc" transform="translate(0 -1) scale(.8)"/>
+      <path d="M0-3L3 0L0 3L-3 0Z" fill="#bcfff3"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#fff4c4" d="M15 2h1v2h2v1h-2v2h-1V5h-2V4h2zM29 5h2v2h-2zM3 23h2v2H3zM60 42h1v2h-1zM23 3h1v1h-1z"/>
+    <rect x="7" y="9" width="50" height="50" rx="4" fill="#424986" stroke="#0a0b25" stroke-width="2"/>
+    <path fill="#858ad4" d="M10 10h34v1H10z"/>
+    <path fill="#fc5a50" d="M44 16v-6h2V7h3v2h2V6h3V4h3V3h2v6h-2v3h2v2h-3v3h-5v2h-5z"/>
+    <path fill="#ffca59" d="M46 15v-5h2v2h2V9h3V7h3v3h-2v3h2v1h-4v3z"/>
+    <g fill="#131332">
+      <use xlink:href="#disc" x="14" y="16"/>
+      <use xlink:href="#disc" x="26" y="16"/>
+      <use xlink:href="#disc" x="38" y="16"/>
+      <use xlink:href="#disc" x="14" y="28"/>
+      <use xlink:href="#disc" x="26" y="28"/>
+      <use xlink:href="#disc" x="50" y="40"/>
+    </g>
+    <use xlink:href="#gem" x="14" y="40"/>
+    <use xlink:href="#gem" x="26" y="52"/>
+    <use xlink:href="#gem" x="38" y="40"/>
+    <use xlink:href="#gem" x="38" y="52"/>
+    <use xlink:href="#gem" x="50" y="28"/>
+    <use xlink:href="#gem" x="50" y="52"/>
+    <g id="four-meteor-diagonal">
+      <use xlink:href="#star" x="14" y="52"/>
+      <use xlink:href="#star" x="26" y="40"/>
+      <use xlink:href="#star" x="38" y="28"/>
+      <use xlink:href="#star" x="50" y="16"/>
+    </g>
+  </g>
+</svg>
