@@ -1,0 +1,8 @@
+node_modules/
+_build
+*/build-assets*
+*/build-chunks*
+.rsdoctor
+src-tauri/
+test-results/
+playwright-report/

@@ -4,7 +4,9 @@ With Meteor 3.4 introducing the Rspack bundler, modern build optimizations, and 
 
 Each example doubles as a reference for [community packages](https://docs.meteor.com/community-packages/) and the conventions you'll find in real-world Meteor apps. Several apps push the Rspack bundler further to integrate with the wider JS ecosystem (PostCSS, SWC, Workbox, Lingui, Tailwind v4, and more), replacing legacy Meteor approaches with tooling the rest of the JavaScript world already uses.
 
-The seven apps maintained in this repository target Meteor 3.6.1. Task Manager,
+The apps maintained in this repository target Meteor 3.6.1. The experimental
+[Meteor Sweep](./meteor-sweep) desktop and mobile example also requires a Meteor checkout
+with Tauri support. Task Manager,
 Tic-Tac-Toe, and Complex Todos demonstrate native Meteor TypeScript declarations
 with a `meteor npm run typecheck` command; Notes Offline uses them for JavaScript
 editor support. External examples below retain their independently maintained versions.
@@ -23,6 +25,7 @@ the compatible fallback. Hosts that meet the requirement can keep `uws` enabled.
   - [Notes Offline](#notes-offline)
   - [Simple Blog](#simple-blog)
   - [Tic-Tac-Toe](#tic-tac-toe)
+  - [Meteor Sweep](#meteor-sweep)
   - [Parties](#parties)
   - [Complex Todos (Svelte)](#complex-todos-svelte)
   - [Welcome Meteor Cordova](#welcome-meteor-cordova)
@@ -78,6 +81,13 @@ the compatible fallback. Hosts that meet the requirement can keep `uws` enabled.
 - Why: Real-time multiplayer game with room-based matchmaking and live state sync via pub/sub
 - Stack: Meteor, Rspack, TypeScript, React, MUI (Material UI), Mocha, oxlint, Playwright
 - Last Updated At: Nov/13/2026
+- Meteor Version: 3.6.1
+
+### Meteor Sweep
+- Repository: [meteor/examples/meteor-sweep](./meteor-sweep)
+- Why: One puzzle game for desktop, Android, iOS and the browser with offline solo play, live co-op and round recovery across Hot Code Push
+- Stack: Meteor, Rspack, React, Tauri, MongoDB, Playwright, Maestro
+- Last Updated At: Dec/14/2026
 - Meteor Version: 3.6.1
 
 ### Parties

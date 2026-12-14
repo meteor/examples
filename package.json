@@ -10,6 +10,9 @@
   "homepage": "https://github.com/meteor/examples#readme",
   "license": "MIT",
   "scripts": {
+    "run:desktop:meteor-sweep": "npm --prefix meteor-sweep run desktop --",
+    "run:android:meteor-sweep": "npm --prefix meteor-sweep run android --",
+    "run:ios:meteor-sweep": "npm --prefix meteor-sweep run ios --",
     "update:examples": "node scripts/update-examples-json.mjs",
     "check:examples": "node scripts/update-examples-json.mjs --check"
   }
