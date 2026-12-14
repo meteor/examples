@@ -195,9 +195,10 @@ button:disabled {
 .connection-banner {
   background: #441c36;
   border: 1px solid var(--coral);
-  padding: 0.6rem 1rem;
-  margin: 0.75rem auto;
-  max-width: 34rem;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  margin: 0.6rem auto 0;
+  max-width: min(calc(100% - 1.75rem), 34rem);
   color: var(--ink);
   text-align: center;
   font-size: 0.875rem;
@@ -391,6 +392,15 @@ button:disabled {
 
 button:enabled:active { transform: translateY(2px); }
 button:disabled:not(.meteor-board__column-target) { opacity: 0.64; filter: saturate(0.55); }
+
+/* Keep the scenery from showing through a paused action's label. */
+.play-home__actions button:disabled {
+  opacity: 1;
+  background: #323655;
+  box-shadow: inset 0 2px var(--line), inset 0 -3px var(--panel), 0 4px var(--space);
+  color: var(--copy);
+  text-shadow: none;
+}
 
 /* Match and board */
 .match-stage {
@@ -825,6 +835,7 @@ button:disabled:not(.meteor-board__column-target) { opacity: 0.64; filter: satur
 @media (max-width: 480px) {
   .app-shell__content { padding-inline: 4px; }
   .play-home { padding-inline: 0.65rem; }
+  .connection-banner + .app-shell__layout .meteor-drop-art { max-width: 28dvh; }
   .system-page { padding-inline: 0.75rem; }
   .match-player { gap: 0.25rem; }
   .match-stage__players { gap: 0.25rem; }
