@@ -1,0 +1,61 @@
+name: Native examples
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/native-examples.yml"
+      - "native-tests/**"
+      - "scripts/test-mobile-examples.mjs"
+      - "stock-scanner/**"
+      - "city-issue-reporter/**"
+      - "meteor-drop/**"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.x
+      - run: npm run test:native:unit
+
+  web:
+    needs: launcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      METEOR_CHECKOUT: ${{ github.workspace }}/meteor
+      METEOR_BIN: ${{ github.workspace }}/meteor/meteor
+      TEST_BROWSER_DRIVER: playwright
+      DO_NOT_TRACK: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: examples
+      - uses: actions/checkout@v4
+        with:
+          repository: meteor/meteor
+          # During the preview these tests need the matching provider checkout.
+          ref: ${{ vars.METEOR_NATIVE_REF || 'capacitor-electron' }}
+          submodules: recursive
+          path: meteor
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.x
+      - run: ./meteor/meteor --help
+      - name: Install Chromium for each locked Playwright version
+        working-directory: examples
+        run: |
+          for app in stock-scanner city-issue-reporter meteor-drop; do
+            node -p "require('./$app/package-lock.json').packages['node_modules/playwright'].version"
+          done | sort -u | while read -r version; do
+            npx --yes "playwright@$version" install --with-deps chromium
+          done
+      - run: npm run test:mobile-examples
+        working-directory: examples
