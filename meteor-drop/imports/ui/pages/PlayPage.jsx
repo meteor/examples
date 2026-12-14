@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from 'konsta/react';
-import { CircleDot, Radio, Trophy } from 'lucide-react';
-import { MeteorDropArt } from '../art/MeteorDropArt';
+import { LogIn, Minus, Play, Trophy, UsersRound } from 'lucide-react';
+import { MeteorDropArt, Wordmark } from '../art/MeteorDropArt';
 
 export function PlayPage({
   wins,
@@ -17,83 +17,54 @@ export function PlayPage({
   hasBackgroundMatch,
   statusMessage,
 }) {
+  const unavailable = busyAction !== null || controlsDisabled;
   return (
-    <div className="play-home">
-      <section className="play-home__hero" aria-labelledby="meteor-drop-home-title">
-        <div className="play-home__copy">
-          <p className="eyebrow">Live four-in-a-row</p>
-          <h1 id="meteor-drop-home-title">Meteor Drop</h1>
-          <p className="play-home__tagline">
-            Connect four meteors before your rival.
-          </p>
-          <div className="play-home__rule" aria-label="How to play">
-            <span><strong>1</strong> Tap column</span>
-            <span><strong>2</strong> Meteor falls</span>
-            <span><strong>3</strong> Connect four</span>
-          </div>
+    <section className="play-home" aria-labelledby="meteor-drop-home-title">
+      <header>
+        <h1 id="meteor-drop-home-title"><Wordmark /></h1>
+        <p className="play-home__tagline">Connect four meteors before your rival.</p>
+      </header>
 
-          <div className="play-home__badges" aria-label="Match records">
-            <span className="summary-pill">
-              <Trophy aria-hidden="true" size={16} strokeWidth={2.3} />
-              {wins} wins
-            </span>
-            <span className="summary-pill">
-              <CircleDot aria-hidden="true" size={16} strokeWidth={2.3} />
-              {draws} draws
-            </span>
-            <span className="summary-pill">
-              <Radio aria-hidden="true" size={16} strokeWidth={2.3} />
-              Live rooms
-            </span>
-          </div>
+      <MeteorDropArt />
 
-          <div className="play-home__actions" aria-label="Start match">
-            <Button
-              large
-              tonal={false}
-              className="primary-action"
-              onClick={hasBackgroundMatch ? onResumeMatch : onPlayCpu}
-              disabled={
-                hasBackgroundMatch
-                  ? false
-                  : busyAction !== null || roomWaiting || controlsDisabled
-              }
-            >
-              {primaryActionLabel}
-            </Button>
-
-            <div className="live-match-actions">
-              <Button
-                className="secondary-action"
-                onClick={onCreateLiveMatch}
-                disabled={busyAction !== null || controlsDisabled || hasBackgroundMatch}
-              >
-                {roomWaiting ? 'Open Live Room' : 'Create Live Match'}
-              </Button>
-              <Button
-                className="secondary-action"
-                onClick={onJoinLiveMatch}
-                disabled={
-                  busyAction !== null ||
-                  roomWaiting ||
-                  controlsDisabled ||
-                  hasBackgroundMatch
-                }
-              >
-                Join Live Match
-              </Button>
-            </div>
-
-            {statusMessage ? (
-              <p className="play-home__status" role="status" aria-live="polite">
-                {statusMessage}
-              </p>
-            ) : null}
-          </div>
+      <div className="play-home__actions" aria-label="Start match">
+        <Button
+          large
+          className="primary-action"
+          onClick={hasBackgroundMatch ? onResumeMatch : onPlayCpu}
+          disabled={!hasBackgroundMatch && (unavailable || roomWaiting)}
+        >
+          <Play aria-hidden="true" fill="currentColor" size={22} />
+          {primaryActionLabel}
+        </Button>
+        <div className="live-match-actions">
+          <Button
+            className="secondary-action"
+            onClick={onCreateLiveMatch}
+            disabled={unavailable || hasBackgroundMatch}
+          >
+            <UsersRound aria-hidden="true" size={19} />
+            {roomWaiting ? 'Open Live Room' : 'Create Live Match'}
+          </Button>
+          <Button
+            className="secondary-action"
+            onClick={onJoinLiveMatch}
+            disabled={unavailable || roomWaiting || hasBackgroundMatch}
+          >
+            <LogIn aria-hidden="true" size={19} />
+            Join Live Match
+          </Button>
         </div>
 
-        <MeteorDropArt />
-      </section>
-    </div>
+        {statusMessage ? (
+          <p className="play-home__status" role="status">{statusMessage}</p>
+        ) : (
+          <div className="play-home__score" aria-label="Match records">
+            <Trophy aria-hidden="true" size={17} /> {wins} {wins === 1 ? 'win' : 'wins'}
+            <Minus aria-hidden="true" size={16} /> {draws} {draws === 1 ? 'draw' : 'draws'}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

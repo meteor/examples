@@ -1,15 +1,14 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
 import { BOARD_COLUMNS } from '../../api/games/engine';
 
 function getCellLabel(marker, row, column) {
   const position = `Row ${row + 1}, column ${column + 1}`;
   if (marker === 'player') {
-    return `${position}: coral meteor`;
+    return `${position}: coral meteor, star`;
   }
 
   if (marker === 'rival') {
-    return `${position}: teal meteor`;
+    return `${position}: teal meteor, gem`;
   }
 
   return `${position}: empty`;
@@ -25,14 +24,6 @@ export function MeteorBoard({
 }) {
   return (
     <div className="meteor-board-frame">
-      <div className="meteor-board__drop-hint" aria-hidden="true">
-        {Array.from({ length: BOARD_COLUMNS }, (_, column) => (
-          <span key={column}>
-            <ChevronDown size={18} strokeWidth={2.5} />
-          </span>
-        ))}
-      </div>
-
       <div
         id="meteor-drop-board"
         className="meteor-board"
@@ -61,11 +52,16 @@ export function MeteorBoard({
               aria-label={getCellLabel(marker, row, column)}
               data-marker={marker ?? 'empty'}
             >
-              {marker ? <span className="meteor-board__meteor" aria-hidden="true" /> : null}
+              {marker && (
+                <span
+                  className="meteor-board__meteor"
+                  aria-hidden="true"
+                  style={{ '--rows': row + 1 }}
+                />
+              )}
             </div>
           );
         })}
-
       </div>
 
       <div className="meteor-board__column-targets" aria-label="Choose a column">

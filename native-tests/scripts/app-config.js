@@ -46,7 +46,7 @@ const APPS = {
     flowPath: path.join(ROOT, 'flows', 'meteor-drop.yaml'),
     showcaseFlowPath: path.join(ROOT, 'flows', 'showcase', 'meteor-drop.yaml'),
     mediaSlug: 'meteor-drop',
-    nativeIconBackgroundColor: '#2563eb',
+    nativeIconBackgroundColor: '#0a0b25',
   },
 };
 
