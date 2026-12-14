@@ -59,7 +59,7 @@ test('configures Meteor Drop native flow', () => {
     flowPath: path.join(__dirname, '..', 'flows', 'meteor-drop.yaml'),
     showcaseFlowPath: path.join(__dirname, '..', 'flows', 'showcase', 'meteor-drop.yaml'),
     mediaSlug: 'meteor-drop',
-    nativeIconBackgroundColor: '#2563eb',
+    nativeIconBackgroundColor: '#0a0b25',
   });
 });
 

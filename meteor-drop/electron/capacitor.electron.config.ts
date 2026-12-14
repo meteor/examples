@@ -6,6 +6,6 @@ export default defineConfig({
     height: 800,
     minWidth: 360,
     minHeight: 400,
-    backgroundColor: '#fffdf8',
+    backgroundColor: '#0a0b25',
   },
 });

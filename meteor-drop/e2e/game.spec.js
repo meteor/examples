@@ -107,6 +107,27 @@ test('validates live match room code in mobile sheet', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-invalid', 'true');
 });
 
+test('each live player sees their own marker next to You', async ({ page, browser }) => {
+  const guest = await browser.newPage();
+  try {
+    await openApp(page);
+    await page.getByRole('button', { name: 'Create Live Match' }).click();
+    const code = await page.locator('.live-match-sheet__code strong').innerText();
+    await openApp(guest);
+    await guest.getByRole('button', { name: 'Join Live Match' }).click();
+    await guest.getByLabel('Room code').fill(code);
+    await guest.getByRole('button', { name: 'Join Match' }).click();
+
+    await expect(page.locator('.match-player').filter({ hasText: 'You' })).toContainText('Coral stars');
+    await expect(guest.locator('.match-player').filter({ hasText: 'You' })).toContainText('Teal gems');
+    await page.getByRole('button', { name: 'Drop meteor in column 4' }).click();
+    await guest.getByRole('button', { name: 'Drop meteor in column 5' }).click();
+    await expect(page.getByRole('gridcell', { name: /Row 6, column 5: teal meteor/ })).toBeVisible();
+  } finally {
+    await guest.close();
+  }
+});
+
 test('keeps technical controls on System screen with HCP review flow', async ({ page }) => {
   await openApp(page);
   await page.getByRole('link', { name: 'System' }).click();

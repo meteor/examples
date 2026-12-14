@@ -153,6 +153,7 @@ test('captures mobile play gallery at 390x844', async ({ page }) => {
   await prepareGalleryPage(page, viewport);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Meteor Drop' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play vs CPU' })).toBeEnabled();
   await waitForVisualReadiness(page);
   await expectLoadedImages(page);
   await expectNoHorizontalOverflow(page, viewport);
@@ -218,6 +219,7 @@ test('captures desktop play gallery at 1440x1000', async ({ page }) => {
   await prepareGalleryPage(page, viewport);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Meteor Drop' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play vs CPU' })).toBeEnabled();
   await waitForVisualReadiness(page);
   await expectLoadedImages(page);
   await expect(page.locator('.app-shell__rail')).toBeVisible();

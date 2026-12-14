@@ -24,6 +24,8 @@ players are present.
 
 ## Mobile Experience
 
+- Animated pixel-art pilots, a four-in-a-row preview and optional arcade sounds
+- Coral stars and teal gems distinguish the players by shape as well as color
 - Konsta UI app shell, tab navigation, sheets, lists, and buttons
 - 44 px or larger column touch targets on narrow phones
 - Responsive 6-by-7 board for phones, tablets, and desktop previews
@@ -33,6 +35,11 @@ players are present.
 - Network state through `@capacitor/network`
 - Android hardware-back handling through `@capacitor/app`
 - Dedicated System screen for application, runtime, DDP, and HCP controls
+
+The title, scenery, four-frame sprite strips and Jersey 10 font ship with the
+client in `public/arcade/`. Reduced motion keeps the sprites still and skips
+the delay before showing the result. Sound is off until you enable it.
+Jersey 10 is distributed under the [SIL Open Font License](public/arcade/OFL.txt).
 
 The release baseline is Meteor 3.6.1. The Capacitor integration is still
 unpublished, so browser and native targets currently require the local Meteor

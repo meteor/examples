@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Meteor } from 'meteor/meteor';
 import { useTracker } from 'meteor/react-meteor-data';
 import { FileText, Home as HomeIcon } from 'lucide-react';
-import { App as KonstaApp, Block } from 'konsta/react';
+import { App as KonstaApp } from 'konsta/react';
 import { ACTIVE_STATUSES, TERMINAL_STATUSES, Games } from '../api/games/collection';
 import { AppShell } from './components/AppShell';
+import { HowToPlay } from './components/HowToPlay';
 import { HcpUpdateDialog, HcpUpdateReminder } from './components/HcpUpdateDialog';
 import { LiveMatchSheet } from './components/LiveMatchSheet';
 import { MatchResultSheet } from './components/MatchResultSheet';
@@ -26,6 +27,7 @@ import { PlayPage } from './pages/PlayPage';
 import { RecordsPage } from './pages/RecordsPage';
 import { SystemInfoPage } from './pages/SystemInfoPage';
 import { useDialogFocusTrap } from './useDialogFocusTrap';
+import { useGameSound } from './useGameSound';
 import { useNativeDiagnostics } from './useNativeDiagnostics';
 
 function getTestMode() {
@@ -107,6 +109,9 @@ export function App() {
   const identity = useMemo(() => getClientIdentity(), []);
   const testMode = useMemo(() => getTestMode(), []);
   const [view, setView] = useState('play');
+  const [showHelp, setShowHelp] = useState(false);
+  const sound = useGameSound();
+  const { playCue } = sound;
   const [busyAction, setBusyAction] = useState(null);
   const [statusMessage, setStatusMessage] = useState('');
   const [liveSheetMode, setLiveSheetMode] = useState(null);
@@ -194,7 +199,7 @@ export function App() {
   );
   const hasBackgroundMatch = hasMatchSnapshot && !matchVisible;
   const linkReady = networkStatus.connected && ddpEnabled && connection.connected;
-  const homeControlsDisabled = !linkReady;
+  const homeControlsDisabled = !linkReady || !activeReady;
 
   const wins = recentGames.filter((game) => {
     const playerRole = getPlayerRole(game, identity.playerId);
@@ -204,6 +209,7 @@ export function App() {
   const homeStatusMessage =
     statusMessage ||
     (hasBackgroundMatch ? 'Active match running in background.' : '') ||
+    (linkReady && !activeReady ? 'Preparing live board' : '') ||
     (roomWaiting && !liveSheetOpen ? 'Live room waiting in background.' : '');
 
   useEffect(() => {
@@ -290,16 +296,21 @@ export function App() {
     feedbackKeyRef.current = key;
     if (matchSnapshot.status === 'won') {
       const playerRole = getPlayerRole(matchSnapshot, identity.playerId);
-      void signalMatchFeedback(
-        matchSnapshot.winner === playerRole ? 'win' : 'loss'
-      );
+      const outcome = matchSnapshot.winner === playerRole ? 'win' : 'loss';
+      playCue(outcome);
+      void signalMatchFeedback(outcome);
       return;
     }
 
+    playCue(matchSnapshot.lastMove.marker);
     void signalMatchFeedback('move');
-  }, [identity.playerId, matchSnapshot]);
+  }, [identity.playerId, matchSnapshot, playCue]);
 
   useNativeBackButton(() => {
+    if (showHelp && !hcp.opened) {
+      setShowHelp(false);
+      return;
+    }
     const action = resolveNativeBackAction({
       hcpDialogOpen: hcp.opened,
       liveMatchSheetOpen: liveSheetOpen,
@@ -532,6 +543,8 @@ export function App() {
     >
       <AppShell
         view={shellView}
+        sound={sound}
+        onHelp={() => setShowHelp(true)}
         onNavigate={setView}
         connection={{
           ...connection,
@@ -539,13 +552,6 @@ export function App() {
           networkStatus,
         }}
       >
-        {!activeReady && view === 'play' && !activeGame ? (
-          <Block strong className="records-empty">
-            <h1>Preparing live board</h1>
-            <p>Connecting Meteor data.</p>
-          </Block>
-        ) : null}
-
         {showMatch && matchSnapshot ? (
           <>
             <MatchStage
@@ -554,7 +560,7 @@ export function App() {
               busy={busyAction === 'drop'}
               connected={linkReady}
               onDrop={handleDrop}
-              onReturnToPlay={appInfo.platform === 'electron' ? () => setMatchExitConfirmOpen(true) : undefined}
+              onReturnToPlay={() => setMatchExitConfirmOpen(true)}
             />
             {resultGame && !resultSheetOpen ? (
               <section className="match-terminal-actions" aria-label="Finished match actions">
@@ -581,7 +587,7 @@ export function App() {
               <MatchResultSheet
                 game={resultGame}
                 playerId={identity.playerId}
-                opened={resultSheetOpen}
+                opened={resultSheetOpen && !hcp.opened && !showHelp}
                 rematching={busyAction === 'rematch'}
                 onRematch={handleRematch}
                 onShare={() => shareResult(resultGame, identity.playerId)}
@@ -649,8 +655,9 @@ export function App() {
         ) : null}
       </AppShell>
 
+      {showHelp && !hcp.opened && <HowToPlay onDismiss={() => setShowHelp(false)} />}
       <HcpUpdateReminder
-        visible={Boolean(hcp.updateVersion) && !hcp.opened && !showMatch}
+        visible={Boolean(hcp.updateVersion) && !hcp.opened && !showMatch && !liveSheetOpen && !showHelp}
         onReview={hcp.onReview}
       />
       <HcpUpdateDialog
@@ -661,7 +668,7 @@ export function App() {
         onInstall={hcp.onInstall}
       />
       <MatchExitDialog
-        opened={matchExitConfirmOpen}
+        opened={matchExitConfirmOpen && !hcp.opened}
         onStay={() => setMatchExitConfirmOpen(false)}
         onLeave={handleLeaveMatchToPlay}
       />

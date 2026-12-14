@@ -1,11 +1,12 @@
-import React from 'react';
-import { Home, RotateCcw, Share2, Trophy, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Home, RotateCcw, Share2, X } from 'lucide-react';
 import { Sheet } from 'konsta/react';
 import { useDialogFocusTrap } from '../useDialogFocusTrap';
 
 function getResultCopy(game, playerId) {
   if (game.status === 'draw') {
     return {
+      sprite: 'comet',
       eyebrow: 'Match result',
       title: 'Board full',
       outcome: 'Draw',
@@ -19,6 +20,7 @@ function getResultCopy(game, playerId) {
   const opponent = game.players[1]?.type === 'cpu' ? 'CPU' : 'Rival';
 
   return {
+    sprite: game.winner === 'rival' ? 'bot' : 'pilot',
     eyebrow: 'Match result',
     title: 'Four connected!',
     outcome: playerWon ? 'You win' : `${opponent} wins`,
@@ -39,13 +41,22 @@ export function MatchResultSheet({
   onClose,
 }) {
   const copy = getResultCopy(game, playerId);
+  // Give the final drop and winning line a beat before covering the board.
+  const [landed, setLanded] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  useEffect(() => {
+    if (landed) return;
+    const timer = setTimeout(() => setLanded(true), 1050);
+    return () => clearTimeout(timer);
+  }, [landed]);
   const { dialogRef, onDialogKeyDown } = useDialogFocusTrap({
-    opened,
+    opened: opened && landed,
     onDismiss: onClose,
     dismissDisabled: rematching,
   });
 
-  if (!opened) {
+  if (!opened || !landed) {
     return null;
   }
 
@@ -66,9 +77,7 @@ export function MatchResultSheet({
         onKeyDown={onDialogKeyDown}
       >
         <header className="match-result__header">
-          <div className="match-result__icon">
-            <Trophy aria-hidden="true" size={30} strokeWidth={2.1} />
-          </div>
+          <span className={`sprite sprite--${copy.sprite}`} aria-hidden="true" />
           <div>
             <p className="eyebrow">{copy.eyebrow}</p>
             <h2 id="match-result-title">{copy.title}</h2>

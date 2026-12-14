@@ -73,7 +73,7 @@ test('Meteor Drop exposes launcher icon assets for web and native packaging', ()
   assertAssetContract({
     appDir: 'meteor-drop',
     appName: 'Meteor Drop',
-    themeColor: '#2563eb',
+    themeColor: '#0a0b25',
     motifs: ['four-meteor-diagonal'],
   });
 });
