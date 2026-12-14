@@ -25,14 +25,22 @@ jobs:
           node-version: 26.x
       - run: npm run test:native:unit
 
-  web:
+  apps:
+    name: ${{ matrix.suite }}
     needs: launcher
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: web
+            os: ubuntu-latest
+          - suite: electron
+            os: macos-15
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
       METEOR_CHECKOUT: ${{ github.workspace }}/meteor
       METEOR_BIN: ${{ github.workspace }}/meteor/meteor
-      TEST_BROWSER_DRIVER: playwright
       DO_NOT_TRACK: 1
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +58,7 @@ jobs:
           node-version: 26.x
       - run: ./meteor/meteor --help
       - name: Install Chromium for each locked Playwright version
+        if: matrix.suite == 'web'
         working-directory: examples
         run: |
           for app in stock-scanner city-issue-reporter meteor-drop; do
@@ -58,4 +67,10 @@ jobs:
             npx --yes "playwright@$version" install --with-deps chromium
           done
       - run: npm run test:mobile-examples
+        if: matrix.suite == 'web'
+        env:
+          TEST_BROWSER_DRIVER: playwright
+        working-directory: examples
+      - run: npm run test:native:electron
+        if: matrix.suite == 'electron'
         working-directory: examples

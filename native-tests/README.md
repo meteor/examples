@@ -1,10 +1,9 @@
 # Native example tests and showcase recordings
 
-Maestro flows for Capacitor example apps in this repository. Smoke flows assert
-native runtime behavior. Separate showcase flows record concise, user-facing
-journeys, including selected native sharing and HCP interactions.
+Playwright checks the packaged [Electron apps](#test-the-desktop-zips).
+Maestro runs Android and iOS smoke tests and records mobile showcase flows.
 
-## Prerequisites
+## Mobile prerequisites
 
 - Meteor `capacitor-integration` checkout with Capacitor 9 and support for the packed companion dependency
 - Node.js 24+, JDK 21, Android Studio 2026.1.4+ and Android SDK 37 for Android
@@ -72,6 +71,20 @@ For a backend-only build from the same source, run
 `meteor.electron` and the tracked `electron/` files with the backend source
 so it can serve compatible renderer updates. Desktop HCP uses the existing
 update dialog; Fast Refresh only applies to direct-server development.
+
+## Test the desktop ZIPs
+
+On macOS with Node 26 and `METEOR_CHECKOUT` set as above, run from the examples root:
+
+```sh
+npm run test:native:electron
+```
+
+Each app builds and launches from its ZIP with a fresh profile and no backend.
+Playwright checks the native app ID and one desktop behavior: resizing into
+keyboard navigation (Meteor Drop), keyboard entry without a camera scanner
+(Stock Scanner), or attaching a file from disk (Civic Snap). The apps run
+one at a time. Meteor core tests packaged Hot Code Push against a real server.
 
 ## Run Web Checks
 
