@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Meteor } from 'meteor/meteor';
+import { Capacitor } from '@capacitor/core';
 import { useTracker } from 'meteor/react-meteor-data';
 import Snackbar from '@mui/material/Snackbar';
 import { InventoryItems } from '../api/inventory/collection';
@@ -42,7 +43,7 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [appInfo, setAppInfo] = useState(browserAppInfo);
   const [ddpEnabled, setDdpEnabled] = useState(true);
-  const [hcpMessage, setHcpMessage] = useState('Ready to check for mobile updates.');
+  const [hcpMessage, setHcpMessage] = useState('Ready to check for app updates.');
   const [checkingHcp, setCheckingHcp] = useState(false);
   const [installingHcp, setInstallingHcp] = useState(false);
   const [hcpUpdateVersion, setHcpUpdateVersion] = useState(null);
@@ -168,7 +169,7 @@ export default function App() {
       setHcpMessage(
         result.checked
           ? 'You will be prompted here when a new version is ready.'
-          : 'Updates can be checked from mobile builds.'
+          : 'Updates can be checked from native builds.'
       );
     } catch (error) {
       console.warn('HCP check failed', error);
@@ -179,6 +180,12 @@ export default function App() {
   }
 
   async function handleInstallHcpUpdate() {
+    if (hcpUpdateVersion === HCP_PREVIEW_VERSION) {
+      setHcpPromptOpen(false);
+      setHcpUpdateVersion(null);
+      setHcpMessage('Update preview complete.');
+      return;
+    }
     setInstallingHcp(true);
     try {
       await applyHcpUpdate();
@@ -211,7 +218,7 @@ export default function App() {
     message: hcpMessage,
     onCheck: handleCheckHcpUpdate,
     onPreview: () => {
-      setHcpUpdateVersion(HCP_PREVIEW_VERSION);
+      setHcpUpdateVersion((version) => version || HCP_PREVIEW_VERSION);
       setHcpPromptOpen(true);
       setHcpMessage('Previewing the update prompt.');
     },
@@ -235,7 +242,8 @@ export default function App() {
             manualSku={manualSku}
             onAddSku={() => addSku(manualSku)}
             onManualSkuChange={setManualSku}
-            onScanBarcode={handleBarcodeScan}
+            onScanBarcode={!Capacitor.isNativePlatform() || Capacitor.isPluginAvailable('CapacitorBarcodeScanner')
+              ? handleBarcodeScan : undefined}
             onSelect={setSelectedItemId}
             onToggleLowStock={() => setLowStockOnly((value) => !value)}
             ready={ready}

@@ -61,6 +61,13 @@ npm run run:native:civic-snap -- ios
 npm run run:native:civic-snap -- android
 ```
 
+For Electron, use `npm run run:native:civic-snap -- electron` with the
+[desktop checkout](../native-tests/README.md#run-or-package-a-desktop-app).
+Wide windows keep navigation beside the report queue. Attach an image from
+disk and use the renderer's location permission if available; a report can
+also be submitted with a landmark in the description. Scheduled reminders
+require the mobile notifications plugin.
+
 Meteor options go after a second separator. Native environment variables pass
 through unchanged:
 
@@ -85,7 +92,7 @@ the published versions in the manifest and lockfile.
 
 | Command | What it does |
 |---|---|
-| `npm run run:native:civic-snap -- <ios\|android>` (repository root) | Prepare and launch the full native target |
+| `npm run run:native:civic-snap -- <ios\|android\|electron>` (repository root) | Prepare and launch the native target |
 | `npm start` | Start the Meteor app |
 | `npm test` | Run Mocha integration tests in watch mode |
 | `npm run test:headless` | Run Mocha integration tests once for CI |

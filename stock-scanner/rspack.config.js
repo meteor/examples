@@ -1,4 +1,5 @@
 const { defineConfig } = require('@meteorjs/rspack');
+const { meteor } = require('./package.json');
 
 /**
  * Rspack configuration for Meteor projects.
@@ -11,11 +12,10 @@ const { defineConfig } = require('@meteorjs/rspack');
  * Use these flags to adjust your build settings based on environment.
  */
 module.exports = defineConfig((Meteor) => {
-  if (!Meteor.isClient) {
-    return {};
-  }
-
-  if (!Meteor.isNative) {
+  // HCP serves chunks at their manifest URLs. Only raw native files need /app/.
+  const hcp = meteor?.capacitor?.hcp;
+  const rawNativeFiles = hcp === 'none' || hcp === false;
+  if (!Meteor.isClient || !Meteor.isNative || !rawNativeFiles) {
     return {};
   }
 

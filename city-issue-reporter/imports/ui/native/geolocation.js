@@ -11,7 +11,7 @@ function fromPosition(position, source) {
 }
 
 export async function getCurrentLocation() {
-  if (Capacitor.isNativePlatform()) {
+  if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('Geolocation')) {
     const position = await Geolocation.getCurrentPosition({
       enableHighAccuracy: true,
       timeout: 10000,
@@ -20,7 +20,7 @@ export async function getCurrentLocation() {
   }
 
   if (!navigator.geolocation) {
-    return { latitude: 0, longitude: 0, accuracy: 0, source: 'unsupported' };
+    throw new Error('Geolocation is unavailable');
   }
 
   const position = await new Promise((resolve, reject) => {

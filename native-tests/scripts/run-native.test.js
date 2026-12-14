@@ -191,6 +191,23 @@ test('detects configured Meteor platforms', () => {
   assert.equal(hasPlatform(appDir, 'android'), false);
 });
 
+test('leaves Electron project preparation to the Meteor provider for both target names', () => {
+  for (const target of ['electron', 'capacitor:electron']) {
+    const args = parseArgs(['stock-scanner', target, '--', '--port', '3100']);
+    const runtime = resolveRuntime(args, { env: {} });
+    assert.equal(runtime.expectedBranch, 'capacitor-electron');
+    const app = { sourceDir: '/repo/examples/stock-scanner' };
+    for (const present of [false, true]) {
+      const plan = buildCommandPlan(args, runtime, app, {
+        platformPresent: present, nativeProjectPresent: false,
+      });
+      assert.deepEqual(plan.map(step => step.label),
+        present ? ['install', 'run'] : ['install', 'add-platform', 'run']);
+      assert.deepEqual(plan.at(-1).args, ['run', 'electron', '--port', '3100']);
+    }
+  }
+});
+
 test('builds setup and native run commands with passthrough', () => {
   const args = parseArgs(['meteor-drop', 'android', '--', '--port', '3199']);
   const runtime = {

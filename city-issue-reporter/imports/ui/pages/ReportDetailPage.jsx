@@ -76,13 +76,15 @@ export default function ReportDetailPage({
           )}
           {message && <div className="toast-summary">{message}</div>}
           <div className="detail-actions">
-            <TouchButton
-              className="button button-outline button-large"
-              aria-label="Schedule follow-up"
-              onPress={() => onScheduleFollowUp(report)}
-            >
-              Schedule follow-up
-            </TouchButton>
+            {onScheduleFollowUp && (
+              <TouchButton
+                className="button button-outline button-large"
+                aria-label="Schedule follow-up"
+                onPress={() => onScheduleFollowUp(report)}
+              >
+                Schedule follow-up
+              </TouchButton>
+            )}
             <TouchButton
               className="button button-fill button-large"
               aria-label="Share report"

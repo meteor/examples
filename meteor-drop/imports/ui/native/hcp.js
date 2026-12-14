@@ -135,16 +135,11 @@ export async function checkForHcpUpdates(
     return { checked: false };
   }
 
-  try {
-    await new Promise((resolve) => {
-      bridge.checkForUpdates(resolve);
-    });
-    const updateReady = await waitForPendingUpdate(plugin, pause);
-    return { checked: true, updateReady };
-  } catch (error) {
-    console.warn('HCP update check failed', error);
-    return { checked: false, error };
-  }
+  await new Promise((resolve, reject) => {
+    bridge.checkForUpdates(resolve, reject);
+  });
+  const updateReady = await waitForPendingUpdate(plugin, pause);
+  return { checked: true, updateReady };
 }
 
 export async function applyHcpUpdate(
@@ -152,6 +147,10 @@ export async function applyHcpUpdate(
   reloadPage = () => globalThis.window?.location.reload(),
   consent = hcpReloadConsent
 ) {
+  if (globalThis.window?.Capacitor?.getPlatform?.() === 'electron' && consent.release()) {
+    // Meteor retries the held migration and switches the desktop bundle when ready.
+    return;
+  }
   if (bridge?.switchToPendingVersion) {
     consent.release({ retry: false });
     await new Promise((resolve, reject) => {

@@ -1,10 +1,9 @@
 # Native example tests and showcase recordings
 
-Maestro flows for Capacitor example apps in this repository. Smoke flows assert
-native runtime behavior. Separate showcase flows record concise, user-facing
-journeys, including selected native sharing and HCP interactions.
+Playwright checks the packaged [Electron apps](#test-the-desktop-zips).
+Maestro runs Android and iOS smoke tests and records mobile showcase flows.
 
-## Prerequisites
+## Mobile prerequisites
 
 - Meteor `capacitor-integration` checkout with Capacitor 9 and support for the packed companion dependency
 - Node.js 24+, JDK 21, Android Studio 2026.1.4+ and Android SDK 37 for Android
@@ -26,6 +25,66 @@ export METEOR_CHECKOUT=/path/to/meteor
 export METEOR_BIN="$METEOR_CHECKOUT/meteor"
 export PATH="$METEOR_CHECKOUT:$PATH"
 ```
+
+## Run or package a desktop app
+
+Use the examples branch `feat/capacitor-desktop-examples` and the Meteor
+checkout on `capacitor-electron`. The qualified host is macOS arm64.
+From the examples repository root:
+
+```sh
+export METEOR_CHECKOUT=/path/to/desktop-enabled/meteor
+export METEOR_BIN="$METEOR_CHECKOUT/meteor"
+npm run run:native:stock-scanner -- electron
+npm run run:native:civic-snap -- electron
+npm run run:native:meteor-drop -- electron
+```
+
+Run one command at a time, or pass `-- --port 3100` to use another port.
+The launcher packs `@meteorjs/capacitor@0.2.0-alpha.3` and
+`@meteorjs/rspack@3.0.1` from the checkout and installs them without saving
+tarball paths. Run the launcher again after `npm ci`. A registry-only
+install does not supply the desktop bridge. The app locks Capacitor 9.0.0
+and the Capawesome adapter 0.2.3; its `electron/` project locks Electron
+45.6.0 and uses the existing app icon. No mobile SDK is required for Electron.
+To run Android or iOS with this same checkout, set
+`METEOR_CAPACITOR_BRANCH=capacitor-electron` for the mobile launcher.
+
+After the launcher has installed the checkout packages, the normal Meteor
+commands work from the app directory. For example:
+
+```sh
+cd stock-scanner
+"$METEOR_BIN" run electron
+# Or load the development server directly for React Fast Refresh:
+METEOR_CAPACITOR_MODE=livereload "$METEOR_BIN" run capacitor:electron
+# Build the desktop ZIP and the server for your deployment:
+"$METEOR_BIN" build ../stock-dist --platforms=electron --server=https://stock.example.org
+```
+
+The ZIP is in `../stock-dist/electron/`. Deploy the server separately at
+the URL passed to `--server` (HTTP on loopback also works for a local test).
+Include `web.browser` in `--platforms=electron,web.browser` if the same
+deployment should also serve a browser client at `/`.
+For a backend-only build from the same source, run
+`"$METEOR_BIN" build ../stock-server --platforms=electron --server-only`. Keep `.meteor/.id`,
+`meteor.electron` and the tracked `electron/` files with the backend source
+so it can serve compatible renderer updates. Desktop HCP uses the existing
+update dialog; Fast Refresh only applies to direct-server development.
+
+## Test the desktop ZIPs
+
+On macOS with Node 26 and `METEOR_CHECKOUT` set as above, run from the examples root:
+
+```sh
+npm run test:native:electron
+```
+
+Each app builds and launches from its ZIP with a fresh profile and no backend.
+Playwright checks the native app ID and one desktop behavior: resizing into
+keyboard navigation (Meteor Drop), keyboard entry without a camera scanner
+(Stock Scanner), or attaching a file from disk (Civic Snap). The apps run
+one at a time. Meteor core tests packaged Hot Code Push against a real server.
 
 ## Run Web Checks
 

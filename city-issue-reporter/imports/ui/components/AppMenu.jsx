@@ -8,24 +8,22 @@ const sections = [
   { id: 'system', label: 'System information', description: 'Runtime and updates', mark: 'i' },
 ];
 
-export default function AppMenu({ currentView, onClose, onNavigate, opened, persistent }) {
+export default function AppMenu({ currentView, onClose, onNavigate, onOpen, opened, persistent }) {
   useModalFocus(opened && !persistent, '.app-menu');
 
   return (
     <Panel
       left
       reveal
-      swipe={!persistent}
+      swipe
       opened={opened}
-      backdrop={!persistent}
       className="app-menu"
-      role={persistent ? undefined : 'dialog'}
+      role={persistent ? 'navigation' : 'dialog'}
       aria-modal={persistent ? undefined : 'true'}
-      aria-label={persistent ? undefined : 'Application navigation'}
+      aria-label="Application navigation"
       closeByBackdropClick
-      onPanelClosed={() => {
-        if (!persistent) onClose();
-      }}
+      onPanelOpen={onOpen}
+      onPanelClose={onClose}
     >
       <View>
         <Page>

@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { runInNewContext } = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -55,5 +56,28 @@ test('native examples install HCP consent gates before mounting React', () => {
     assert.match(gate, /if \(Meteor\.isCapacitor\)/);
     assert.match(gate, /hcpReloadConsent\.install\(Reload\)/);
     assert.match(gate, /listenForHcpUpdates\(\(\) => \{\}\)/);
+  }
+});
+
+test('native Rspack chunks use manifest URLs unless HCP is disabled', () => {
+  for (const app of ['stock-scanner', 'city-issue-reporter', 'meteor-drop']) {
+    const config = read(`${app}/rspack.config.js`);
+    for (const [hcp, nativePath] of [
+      [undefined, undefined], ['webapp', undefined], [true, undefined],
+      ['none', '/app/'], [false, '/app/'],
+    ]) {
+      // These launcher tests also run before the individual apps install Rspack.
+      const dependencies = {
+        '@meteorjs/rspack': { defineConfig: factory => factory },
+        './package.json': { meteor: { capacitor: { hcp } } },
+      };
+      const module = { exports: {} };
+      runInNewContext(config, { module, require: name => dependencies[name] });
+      const configure = module.exports;
+      const context = `${app} with hcp=${hcp}`;
+      assert.equal(configure({ isClient: true, isNative: true }).output?.publicPath, nativePath, context);
+      assert.equal(configure({ isClient: true, isNative: false }).output?.publicPath, undefined, context);
+      assert.equal(configure({ isClient: false, isNative: true }).output?.publicPath, undefined, context);
+    }
   }
 });

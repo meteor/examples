@@ -21,14 +21,15 @@ export default function HcpUpdateDialog({
       swipeToClose
       className="hcp-sheet"
       role="dialog"
-      aria-modal="true"
+      aria-modal={opened || undefined}
+      aria-hidden={!opened}
       aria-labelledby="civic-hcp-dialog-title"
-      onSheetClosed={() => {
+      onSheetClose={() => {
         if (opened) onDismiss();
       }}
     >
       <div className="sheet-swipe-handle" aria-hidden="true" />
-      <div className="hcp-sheet-content">
+      <div className="hcp-sheet-content" inert={!opened}>
         <div className="section-label">Update ready</div>
         <h2 id="civic-hcp-dialog-title">New app update available</h2>
         <p>
