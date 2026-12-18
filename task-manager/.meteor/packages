@@ -1,12 +1,12 @@
 meteor-base@1.5.2
 mobile-experience@1.1.2
-mongo@2.6.1
+mongo@2.6.3
 reactive-var@1.0.13
 
-standard-minifier-css@1.10.1
-standard-minifier-js@3.3.0
+standard-minifier-css@1.10.2
+standard-minifier-js@3.3.1
 es5-shim@4.8.1
-ecmascript@0.19.2
+ecmascript@0.19.3
 typescript@5.11.2
 shell-server@0.7.2
 

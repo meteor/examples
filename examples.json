@@ -17,8 +17,8 @@
       "Formik",
       "MongoDB"
     ],
-    "lastUpdatedAt": "Nov/10/2026",
-    "meteorVersion": "3.6"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Task Manager",
@@ -44,8 +44,8 @@
       "Biome",
       "Playwright"
     ],
-    "lastUpdatedAt": "Nov/13/2026",
-    "meteorVersion": "3.6.1"
+    "lastUpdatedAt": "Dec/18/2026",
+    "meteorVersion": "3.6.4"
   },
   {
     "title": "Notes Offline",
@@ -74,8 +74,8 @@
       "Prettier",
       "Playwright"
     ],
-    "lastUpdatedAt": "Nov/13/2026",
-    "meteorVersion": "3.6.1"
+    "lastUpdatedAt": "Dec/18/2026",
+    "meteorVersion": "3.6.4"
   },
   {
     "title": "Simple Blog",
@@ -118,8 +118,8 @@
       "oxlint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Nov/13/2026",
-    "meteorVersion": "3.6.1"
+    "lastUpdatedAt": "Dec/18/2026",
+    "meteorVersion": "3.6.4"
   },
   {
     "title": "Parties",
@@ -140,8 +140,8 @@
       "RSLint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Nov/13/2026",
-    "meteorVersion": "3.6.1"
+    "lastUpdatedAt": "Dec/18/2026",
+    "meteorVersion": "3.6.4"
   },
   {
     "title": "Complex Todos (Svelte)",
@@ -167,8 +167,8 @@
       "Mocha",
       "MongoDB"
     ],
-    "lastUpdatedAt": "Nov/13/2026",
-    "meteorVersion": "3.6.1"
+    "lastUpdatedAt": "Dec/18/2026",
+    "meteorVersion": "3.6.4"
   },
   {
     "title": "Welcome Meteor Cordova",
@@ -184,8 +184,8 @@
       "Meteor",
       "Cordova"
     ],
-    "lastUpdatedAt": "Apr/29/2026",
-    "meteorVersion": "3.4.1"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Instrumentation Dashboard",
@@ -208,7 +208,7 @@
       "RSLint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Nov/14/2026",
-    "meteorVersion": "3.6.1"
+    "lastUpdatedAt": "Dec/18/2026",
+    "meteorVersion": "3.6.4"
   }
 ]
