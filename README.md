@@ -33,6 +33,7 @@ the compatible fallback. Hosts that meet the requirement can keep `uws` enabled.
   - [Solid Tutorial App](#solid-tutorial-app)
   - [Vue 3 Tutorial App](#vue-3-tutorial-app)
   - [Svelte Tutorial App](#svelte-tutorial-app)
+  - [Delivery Routes](#delivery-routes)
   - [NFT Marketplace](#nft-marketplace)
 - [How to add your example?](#how-to-add-your-example)
 - [Housekeeping](#housekeeping)
@@ -148,6 +149,13 @@ Additional examples covering tutorials, integrations, and specialized use cases.
 - Why: Step-by-step tutorial app for learning Meteor fundamentals with Svelte
 - Stack: Meteor, Rspack, Svelte 5
 - Meteor Version: 3.4
+
+### Delivery Routes
+- Repository: [primitivesystemsdev/examples/meteor-routes](https://github.com/primitivesystemsdev/examples/tree/main/examples/meteor-routes)
+- Why: Find the shortest delivery route in a separate process and recover the result when a Meteor Method runs again after a disconnect.
+- Stack: Meteor, DDP, TypeScript, Node.js, SQLite
+- Last Updated At: Dec/23/2026
+- Meteor Version: 3.6.4
 
 ### NFT Marketplace
 - Repository: [meteor/examples/nft-marketplace](./nft-marketplace)
