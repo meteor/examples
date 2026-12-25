@@ -102,10 +102,11 @@ The desktop renderer connects to the same Meteor backend as the other clients.
 
 ### Simple Blog
 - Repository: [dupontbertrand/meteor-blog](https://github.com/dupontbertrand/meteor-blog)
+- Demo: https://example-simple-blog.sandbox.galaxycloud.app/
 - Why: Mini blog with role-based access control, post/comment management, email notifications, and dev-mode mail preview
 - Stack: Meteor, Rspack, Blaze 3, Bootstrap 5, Flow Router, MJML
-- Last Updated At: Mar/24/2026
-- Meteor Version: 3.4
+- Last Updated At: Nov/14/2026
+- Meteor Version: 3.6.1
 
 ### Tic-Tac-Toe
 - Repository: [meteor/examples/tic-tac-toe](./tic-tac-toe)
@@ -141,8 +142,8 @@ The desktop renderer connects to the same Meteor backend as the other clients.
 ### Instrumentation Dashboard
 - Repository: [meteor/examples/instrumentation-dashboard](./instrumentation-dashboard)
 - Why: Admin dashboard built on Meteor's instrumentation package: method calls, latency percentiles, errors and DDP connections, with bounded storage that works across several server instances
-- Stack: Meteor, Rspack, Blaze 3, Chart.js, MongoDB, Mocha, RSLint, Playwright
-- Last Updated At: Nov/13/2026
+- Stack: Meteor, Rspack, Blaze 3, Chart.js, dupontbertrand:gridstack, MongoDB, Mocha, RSLint, Playwright
+- Last Updated At: Nov/14/2026
 - Meteor Version: 3.6.1
 
 ## Other examples
