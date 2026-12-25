@@ -36,7 +36,11 @@ and full-browser E2E tests.
 
 ## Running it
 
-Use Node.js 22.12 or newer. No global Meteor installation is needed. Run setup
+Use Node.js 22.12 or newer. The example pins Rstest 1.0.0 and uses both
+`@meteorjs` packages from the matching Meteor branch. Update both checkouts
+together and rerun `npm run setup` when switching revisions. The setup
+links the local packages before npm resolves their peers and generates the
+Meteor types. No global Meteor installation is needed. Run setup
 before `npm install` or `npm ci`. The temporary setup expects sibling Meteor and
 examples checkouts:
 
@@ -97,6 +101,19 @@ reinstalling dependencies.
 Run `./meteor-checkout npx playwright install chromium` once before Browser Mode
 or E2E tests. Stop `npm start` before running tests that use Meteor; they share
 the default ports. Full-app test commands manage their own app and MongoDB.
+
+The subscription tests call methods registered by the server tests. Keep both
+runtime projects selected when trying another browser:
+
+```bash
+./meteor-checkout npx playwright install firefox
+./meteor-checkout test --once --browser firefox \
+  --project meteor-runtime-server --project meteor-runtime-client
+```
+
+Use `webkit` in both commands to run the same integration tests in WebKit.
+The Browser Mode showcase checks Chromium explicitly, and the Rstest 1.0.0
+Playwright E2E fixture supports Chromium only.
 
 ## How it is structured
 

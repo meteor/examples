@@ -5,6 +5,7 @@ coverage/
 reports/
 test-results/
 playwright-report/
+.rstest/
 *.log
 .DS_Store
 
@@ -15,6 +16,7 @@ _build
 .rsdoctor
 .swc/
 _build-*/
+_build-local-*/
 **/build-assets-*/
 **/build-chunks-*/
 

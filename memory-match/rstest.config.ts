@@ -23,7 +23,7 @@ export default defineConfig((context) => {
     },
     browser: {
       provider: 'playwright',
-      browser: 'chromium',
+      instances: [{ browserName: 'chromium' }],
       headless: process.env.SHOWCASE_HEADED !== '1',
       viewport: { width: 1280, height: 800 },
     },
@@ -45,40 +45,6 @@ export default defineConfig((context) => {
       reporters: ['text', 'html', 'json-summary'],
     },
     performance: { buildCache: true },
-    tools: {
-      rspack(config) {
-        const rules = config.module?.rules ?? [];
-        if (config.module) {
-          config.module.rules = rules.filter((rule) => !(
-            typeof rule === 'object'
-            && rule
-            && 'type' in rule
-            && rule.type === 'css/auto'
-          ));
-        }
-        for (const rule of rules) {
-          if (
-            typeof rule === 'object'
-            && rule
-            && 'loader' in rule
-            && rule.loader === 'builtin:swc-loader'
-          ) {
-            const options = rule.options as {
-              jsc?: {
-                transform?: {
-                  react?: { refresh?: boolean; runtime?: 'automatic' | 'classic' };
-                };
-              };
-            } | undefined;
-            if (options?.jsc?.transform?.react) {
-              options.jsc.transform.react.refresh = false;
-              options.jsc.transform.react.runtime = 'automatic';
-            }
-          }
-        }
-        return config;
-      },
-    },
     projects: context.phase === 'native'
       ? [defineInlineProject({
           name: 'showcase-in-source',
