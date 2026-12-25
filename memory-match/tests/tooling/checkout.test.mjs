@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 import {
-  expectedBranch, patchInstalledReactRefresh, prepareLocalPackages, resolveCheckout,
+  expectedBranch, prepareLocalPackages, resolveCheckout,
   withCheckoutEnvironment, writeCheckoutLauncher,
 } from '../../scripts/checkout.mjs';
 
@@ -117,25 +117,19 @@ exit 23
   assert.equal(changed.stdout, '');
 });
 
-test('development compatibility accepts the v2 React Refresh constructor and is idempotent', (t) => {
-  const root = temporaryRoot(t);
-  const config = path.join(root, 'node_modules/@meteorjs/rspack/rspack.config.js');
-  mkdirSync(path.dirname(config), { recursive: true });
-  writeFileSync(config, `
-    const reactRefreshModule = isReactEnabled
-      ? safeRequire("@rspack/plugin-react-refresh")
-      : null;
-    return reactRefreshModule ? new reactRefreshModule() : null;
-  `);
-  assert.equal(patchInstalledReactRefresh(root), true);
-  const patched = readFileSync(config, 'utf8');
-  const run = new Function('isReactEnabled', 'safeRequire', patched);
-  class RefreshPlugin {}
-  for (const module of [{ ReactRefreshRspackPlugin: RefreshPlugin }, { default: RefreshPlugin }, RefreshPlugin]) {
-    assert(run(true, () => module) instanceof RefreshPlugin);
+test('the lockfile and installed checkout agree on compiler peers and the Rstest runtime', () => {
+  const load = (file) => JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../..', file), 'utf8'));
+  const { packages } = load('package-lock.json');
+  for (const name of ['rspack', 'rstest']) {
+    const key = `node_modules/@meteorjs/${name}`;
+    const installed = load(`${key}/package.json`);
+    assert.equal(packages[key].version, installed.version);
+    assert.deepEqual(packages[key].peerDependencies, installed.peerDependencies);
+    assert.deepEqual(packages[key].dependencies, installed.dependencies);
   }
-  assert.equal(run(false, () => { throw new Error('should not load'); }), null);
-  assert.equal(run(true, () => null), null);
-  assert.equal(patchInstalledReactRefresh(root), false);
-  assert.equal(readFileSync(config, 'utf8'), patched);
+  const { devDependencies } = load('package.json');
+  const core = packages['node_modules/@meteorjs/rstest'].dependencies['@rstest/core'];
+  for (const [name, version] of Object.entries(devDependencies)) {
+    if (name.startsWith('@rstest/')) assert.equal(version, core, name);
+  }
 });

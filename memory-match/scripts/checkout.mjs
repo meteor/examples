@@ -3,7 +3,6 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
-  readFileSync,
   realpathSync,
   renameSync,
   rmSync,
@@ -108,22 +107,6 @@ export function createSetupPlan({ checkout, appRoot: root }) {
     },
     { command: checkout.meteorBinary, args: ['lint'], cwd: root },
   ];
-}
-
-// The experimental checkout still requires the pre-v2 default export here.
-// Patch only the app's installed copy; the source checkout remains untouched.
-// Remove this once rspack-rstest-integration accepts the v2 named export.
-export function patchInstalledReactRefresh(root = appRoot) {
-  const configPath = path.join(root, 'node_modules/@meteorjs/rspack/rspack.config.js');
-  const source = readFileSync(configPath, 'utf8');
-  const original = '? safeRequire("@rspack/plugin-react-refresh")';
-  if (!source.includes(original)) return false;
-  const replacement = `? (() => {
-        const refresh = safeRequire("@rspack/plugin-react-refresh");
-        return refresh?.ReactRefreshRspackPlugin ?? refresh?.default ?? refresh;
-      })()`;
-  writeFileSync(configPath, source.replace(original, replacement));
-  return true;
 }
 
 function shellQuote(value) {
