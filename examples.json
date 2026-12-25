@@ -175,7 +175,7 @@
   {
     "title": "Simple Blog",
     "slug": "simple-blog",
-    "demo": null,
+    "demo": "https://example-simple-blog.sandbox.galaxycloud.app",
     "tutorial": null,
     "repository": "dupontbertrand/meteor-blog",
     "repositoryUrl": "https://github.com/dupontbertrand/meteor-blog",
@@ -190,8 +190,8 @@
       "Flow Router",
       "MJML"
     ],
-    "lastUpdatedAt": "Mar/24/2026",
-    "meteorVersion": "3.4"
+    "lastUpdatedAt": "Nov/14/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Tic-Tac-Toe",
@@ -297,12 +297,13 @@
       "Rspack",
       "Blaze 3",
       "Chart.js",
+      "dupontbertrand:gridstack",
       "MongoDB",
       "Mocha",
       "RSLint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Nov/13/2026",
+    "lastUpdatedAt": "Nov/14/2026",
     "meteorVersion": "3.6.1"
   }
 ]
