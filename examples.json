@@ -17,8 +17,8 @@
       "Formik",
       "MongoDB"
     ],
-    "lastUpdatedAt": "Apr/29/2026",
-    "meteorVersion": "3.4.1"
+    "lastUpdatedAt": "Nov/10/2026",
+    "meteorVersion": "3.6"
   },
   {
     "title": "Task Manager",
@@ -33,6 +33,7 @@
     "stack": [
       "Meteor",
       "Rspack",
+      "TypeScript",
       "React",
       "Meteor-RPC",
       "shadcn/ui",
@@ -43,8 +44,8 @@
       "Biome",
       "Playwright"
     ],
-    "lastUpdatedAt": "Apr/21/2026",
-    "meteorVersion": "3.5.2"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Notes Offline",
@@ -73,13 +74,13 @@
       "Prettier",
       "Playwright"
     ],
-    "lastUpdatedAt": "Apr/21/2026",
-    "meteorVersion": "3.5.2"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Simple Blog",
     "slug": "simple-blog",
-    "demo": null,
+    "demo": "https://example-simple-blog.sandbox.galaxycloud.app",
     "tutorial": null,
     "repository": "dupontbertrand/meteor-blog",
     "repositoryUrl": "https://github.com/dupontbertrand/meteor-blog",
@@ -94,8 +95,8 @@
       "Flow Router",
       "MJML"
     ],
-    "lastUpdatedAt": "Mar/24/2026",
-    "meteorVersion": "3.4"
+    "lastUpdatedAt": "Nov/14/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Tic-Tac-Toe",
@@ -110,14 +111,15 @@
     "stack": [
       "Meteor",
       "Rspack",
+      "TypeScript",
       "React",
       "MUI (Material UI)",
       "Mocha",
       "oxlint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Apr/21/2026",
-    "meteorVersion": "3.5.2"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Memory Match",
@@ -161,8 +163,8 @@
       "RSLint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Apr/21/2026",
-    "meteorVersion": "3.5.2"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Complex Todos (Svelte)",
@@ -177,6 +179,7 @@
     "stack": [
       "Meteor",
       "Rspack",
+      "TypeScript",
       "Svelte 5",
       "Skeleton UI",
       "Tailwind CSS v4",
@@ -187,8 +190,8 @@
       "Mocha",
       "MongoDB"
     ],
-    "lastUpdatedAt": "Apr/21/2026",
-    "meteorVersion": "3.5.2"
+    "lastUpdatedAt": "Nov/13/2026",
+    "meteorVersion": "3.6.1"
   },
   {
     "title": "Welcome Meteor Cordova",
@@ -206,5 +209,29 @@
     ],
     "lastUpdatedAt": "Apr/29/2026",
     "meteorVersion": "3.4.1"
+  },
+  {
+    "title": "Instrumentation Dashboard",
+    "slug": "instrumentation-dashboard",
+    "demo": null,
+    "tutorial": null,
+    "repository": "meteor/examples",
+    "repositoryUrl": "https://github.com/meteor/examples/tree/main/instrumentation-dashboard",
+    "isInternal": true,
+    "internalPath": "instrumentation-dashboard",
+    "why": "Admin dashboard built on Meteor's instrumentation package: method calls, latency percentiles, errors and DDP connections, with bounded storage that works across several server instances",
+    "stack": [
+      "Meteor",
+      "Rspack",
+      "Blaze 3",
+      "Chart.js",
+      "dupontbertrand:gridstack",
+      "MongoDB",
+      "Mocha",
+      "RSLint",
+      "Playwright"
+    ],
+    "lastUpdatedAt": "Nov/14/2026",
+    "meteorVersion": "3.6.1"
   }
 ]
