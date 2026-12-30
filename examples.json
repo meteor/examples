@@ -44,8 +44,8 @@
       "Biome",
       "Playwright"
     ],
-    "lastUpdatedAt": "Dec/18/2026",
-    "meteorVersion": "3.6.4"
+    "lastUpdatedAt": "Dec/30/2026",
+    "meteorVersion": "3.6.5-beta.0"
   },
   {
     "title": "Notes Offline",
@@ -74,8 +74,8 @@
       "Prettier",
       "Playwright"
     ],
-    "lastUpdatedAt": "Dec/18/2026",
-    "meteorVersion": "3.6.4"
+    "lastUpdatedAt": "Dec/30/2026",
+    "meteorVersion": "3.6.5-beta.0"
   },
   {
     "title": "Simple Blog",
@@ -118,8 +118,8 @@
       "oxlint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Dec/18/2026",
-    "meteorVersion": "3.6.4"
+    "lastUpdatedAt": "Dec/30/2026",
+    "meteorVersion": "3.6.5-beta.0"
   },
   {
     "title": "Parties",
@@ -140,8 +140,8 @@
       "RSLint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Dec/18/2026",
-    "meteorVersion": "3.6.4"
+    "lastUpdatedAt": "Dec/30/2026",
+    "meteorVersion": "3.6.5-beta.0"
   },
   {
     "title": "Complex Todos (Svelte)",
@@ -167,8 +167,8 @@
       "Mocha",
       "MongoDB"
     ],
-    "lastUpdatedAt": "Dec/18/2026",
-    "meteorVersion": "3.6.4"
+    "lastUpdatedAt": "Dec/30/2026",
+    "meteorVersion": "3.6.5-beta.0"
   },
   {
     "title": "Welcome Meteor Cordova",
@@ -208,7 +208,7 @@
       "RSLint",
       "Playwright"
     ],
-    "lastUpdatedAt": "Dec/18/2026",
-    "meteorVersion": "3.6.4"
+    "lastUpdatedAt": "Dec/30/2026",
+    "meteorVersion": "3.6.5-beta.0"
   }
 ]

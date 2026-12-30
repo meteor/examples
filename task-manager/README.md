@@ -8,7 +8,7 @@ Demo: https://task-manager.sandbox.galaxycloud.app/
 
 | | |
 |---|---|
-| Runtime | Meteor 3.6.4 |
+| Runtime | Meteor 3.6.5-beta.0 |
 | Frontend | React 19 + TypeScript |
 | UI | shadcn/ui (Radix + Tailwind) |
 | Styling | Tailwind CSS 4 |
