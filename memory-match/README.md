@@ -36,7 +36,7 @@ and full-browser E2E tests.
 
 ## Running it
 
-Use Node.js 22.12 or newer. The example pins Rstest 1.0.0 and uses both
+Use Node.js 22.12 or newer. The example pins Rstest 1.0.1 and uses both
 `@meteorjs` packages from the matching Meteor branch. Update both checkouts
 together and rerun `npm run setup` when switching revisions. The setup
 links the local packages before npm resolves their peers and generates the
@@ -112,7 +112,7 @@ runtime projects selected when trying another browser:
 ```
 
 Use `webkit` in both commands to run the same integration tests in WebKit.
-The Browser Mode showcase checks Chromium explicitly, and the Rstest 1.0.0
+The Browser Mode showcase checks Chromium explicitly, and the Rstest 1.0.1
 Playwright E2E fixture supports Chromium only.
 
 ## How it is structured
