@@ -18,6 +18,7 @@
     "run:native:civic-snap": "node native-tests/scripts/run-native.js civic-snap",
     "run:native:meteor-drop": "node native-tests/scripts/run-native.js meteor-drop",
     "test:native:unit": "node --test native-tests/scripts/*.test.js",
+    "test:native:electron": "node --test native-tests/electron.test.js",
     "test:native:stock-scanner:android": "node native-tests/scripts/run-flow.js --app=stock-scanner --platform=android",
     "test:native:stock-scanner:ios": "node native-tests/scripts/run-flow.js --app=stock-scanner --platform=ios",
     "test:native:civic-snap:android": "node native-tests/scripts/run-flow.js --app=city-issue-reporter --platform=android",

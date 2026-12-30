@@ -10,6 +10,7 @@ export const REPORT_CATEGORIES = [
 ];
 
 export const REPORT_STATUSES = ['draft', 'submitted', 'in review', 'fixed'];
+export const MAX_PHOTO_DATA_URL_LENGTH = 400000;
 
 const OwnerIdSchema = z.string().min(1).max(100);
 const ReportIdSchema = z.string().min(1);
@@ -33,7 +34,7 @@ export const UpdateReportSchema = z.object({
     title: z.string().min(1).max(80).optional(),
     description: z.string().max(500).optional(),
     category: ReportCategorySchema.optional(),
-    photoDataUrl: z.string().max(400000).optional(),
+    photoDataUrl: z.string().max(MAX_PHOTO_DATA_URL_LENGTH).optional(),
     location: LocationSchema.optional(),
   }),
 });

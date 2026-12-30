@@ -23,22 +23,33 @@ export default function ScannerPanel({
           <Stack spacing={0.25}>
             <Typography className="section-label">Shelf count</Typography>
             <Typography variant="h2" fontSize={22} fontWeight={850}>
-              Scan the next label
+              {onScanBarcode ? 'Scan the next label' : 'Enter the next SKU'}
             </Typography>
           </Stack>
         </Stack>
-        <Button
-          className="camera-scan-button"
-          variant="contained"
-          aria-label="Scan barcode"
-          startIcon={<QrCodeScannerIcon />}
-          onClick={onScanBarcode}
-          disabled={busy}
-        >
-          Open barcode scanner
-        </Button>
-        <div className="manual-divider"><span>or enter a shelf label</span></div>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25}>
+        {onScanBarcode ? (
+          <>
+            <Button
+              className="camera-scan-button"
+              variant="contained"
+              aria-label="Scan barcode"
+              startIcon={<QrCodeScannerIcon />}
+              onClick={onScanBarcode}
+              disabled={busy}
+            >
+              Open barcode scanner
+            </Button>
+            <div className="manual-divider"><span>or enter a shelf label</span></div>
+          </>
+        ) : (
+          <Typography color="text.secondary">
+            Type a shelf label or use a keyboard scanner. Press Enter to count it.
+          </Typography>
+        )}
+        <form className="sku-entry" onSubmit={(event) => {
+          event.preventDefault();
+          if (!busy && manualSku.trim()) onAddSku();
+        }}>
           <TextField
             label="Manual SKU"
             value={manualSku}
@@ -50,13 +61,13 @@ export default function ScannerPanel({
             variant="contained"
             aria-label="Add manual SKU"
             startIcon={<AddIcon />}
-            onClick={onAddSku}
+            type="submit"
             disabled={busy || !manualSku.trim()}
             sx={{ minWidth: 132, minHeight: 52 }}
           >
             Add item
           </Button>
-        </Stack>
+        </form>
       </Stack>
     </Paper>
   );

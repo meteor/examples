@@ -85,6 +85,14 @@ test('centers board without losing native character on tablet', async ({ page })
   expect(boardBox.width).toBeLessThanOrEqual(560);
   expect(boardBox.x).toBeGreaterThan(90);
   expect(boardBox.x + boardBox.width).toBeLessThan(678);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const wideBoard = await page.getByRole('grid').boundingBox();
+  const players = await page.getByLabel('Players').boundingBox();
+  expect(wideBoard.width).toBeGreaterThan(400);
+  expect(wideBoard.x).toBeGreaterThan(players.x + players.width);
+  await page.getByRole('button', { name: 'Drop meteor in column 4' }).press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Four connected!' })).toBeVisible();
 });
 
 test('validates live match room code in mobile sheet', async ({ page }) => {

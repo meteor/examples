@@ -1,0 +1,5 @@
+{
+  "@capacitor/core": "9.0.0",
+  "@capawesome/capacitor-electron": "0.2.3",
+  "@meteorjs/capacitor": "0.2.0-alpha.3"
+}

@@ -74,7 +74,7 @@ export function useNativeDiagnostics() {
       setHcpMessage(
         result.checked
           ? 'You will be prompted here when a new version is ready.'
-          : 'Updates can be checked from mobile builds.'
+          : 'Updates can be checked from native builds.'
       );
     } catch (error) {
       console.warn('HCP check failed', error);
@@ -85,6 +85,12 @@ export function useNativeDiagnostics() {
   }, []);
 
   const handleInstallHcpUpdate = useCallback(async () => {
+    if (hcpUpdateVersion === HCP_PREVIEW_VERSION) {
+      setHcpPromptOpen(false);
+      setHcpUpdateVersion(null);
+      setHcpMessage('Update preview complete.');
+      return;
+    }
     setInstallingHcp(true);
 
     try {
@@ -94,7 +100,7 @@ export function useNativeDiagnostics() {
       setInstallingHcp(false);
       setHcpMessage('Install unavailable here.');
     }
-  }, []);
+  }, [hcpUpdateVersion]);
 
   const handleToggleDdp = useCallback((enabled) => {
     setDdpEnabled(enabled);
@@ -119,7 +125,7 @@ export function useNativeDiagnostics() {
       updateVersion: hcpUpdateVersion,
       onCheck: handleCheckHcpUpdate,
       onPreview: () => {
-        setHcpUpdateVersion(HCP_PREVIEW_VERSION);
+        setHcpUpdateVersion((version) => version || HCP_PREVIEW_VERSION);
         setHcpPromptOpen(true);
         setHcpMessage('Previewing the update prompt.');
       },

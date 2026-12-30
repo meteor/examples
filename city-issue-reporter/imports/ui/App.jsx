@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Meteor } from 'meteor/meteor';
+import { Capacitor } from '@capacitor/core';
 import { useTracker } from 'meteor/react-meteor-data';
 import { App as F7App, View } from 'framework7-react';
 import { IssueReports } from '../api/reports/collection';
@@ -12,7 +13,7 @@ import HomePage from './pages/HomePage';
 import NewReportPage from './pages/NewReportPage';
 import ReportDetailPage from './pages/ReportDetailPage';
 import SystemInfoPage from './pages/SystemInfoPage';
-import { capturePhoto } from './native/camera';
+import { capturePhoto, readEvidencePhoto } from './native/camera';
 import { getCurrentLocation } from './native/geolocation';
 import { getNetworkStatus, listenNetworkStatus } from './native/network';
 import { scheduleFollowUp } from './native/notifications';
@@ -42,8 +43,9 @@ const browserAppInfo = {
   native: false,
 };
 
-function useWideNavigation() {
-  const [wide, setWide] = useState(
+function usePanelNavigation() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [wideNavigation, setWideNavigation] = useState(
     () => globalThis.matchMedia?.('(min-width: 1024px)').matches || false
   );
 
@@ -51,13 +53,16 @@ function useWideNavigation() {
     const query = globalThis.matchMedia?.('(min-width: 1024px)');
     if (!query) return undefined;
 
-    const update = (event) => setWide(event.matches);
-    setWide(query.matches);
+    const update = (event) => {
+      setWideNavigation(event.matches);
+      setMenuOpen(false);
+    };
+    setWideNavigation(query.matches);
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
 
-  return wide;
+  return { wideNavigation, menuOpen, setMenuOpen };
 }
 
 export default function App() {
@@ -65,19 +70,19 @@ export default function App() {
   const draftReportIdRef = useRef(null);
   const submittingRef = useRef(false);
   const [view, setView] = useState('home');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const wideNavigation = useWideNavigation();
+  const { wideNavigation, menuOpen, setMenuOpen } = usePanelNavigation();
   const [selectedReportId, setSelectedReportId] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [location, setLocation] = useState(null);
   const [photoDataUrl, setPhotoDataUrl] = useState(null);
   const [photoStatus, setPhotoStatus] = useState('');
+  const [readingPhoto, setReadingPhoto] = useState(false);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [appInfo, setAppInfo] = useState(browserAppInfo);
   const [ddpEnabled, setDdpEnabled] = useState(true);
   const [ddpMessage, setDdpMessage] = useState('Live report sync is available.');
-  const [hcpMessage, setHcpMessage] = useState('Ready to check for mobile updates.');
+  const [hcpMessage, setHcpMessage] = useState('Ready to check for app updates.');
   const [checkingHcp, setCheckingHcp] = useState(false);
   const [installingHcp, setInstallingHcp] = useState(false);
   const [hcpUpdateVersion, setHcpUpdateVersion] = useState(null);
@@ -88,7 +93,7 @@ export default function App() {
   });
 
   useNativeBackButton(() => {
-    if (submitting) return;
+    if (submitting || readingPhoto) return;
 
     if (hcpPromptOpen) {
       setHcpPromptOpen(false);
@@ -139,6 +144,7 @@ export default function App() {
   }
 
   function navigate(nextView) {
+    if (submitting || readingPhoto) return;
     if (nextView === 'new') resetDraftForm();
     if (nextView === 'home') setSelectedReportId(null);
     setView(nextView);
@@ -151,24 +157,29 @@ export default function App() {
       setLocation(nextLocation);
     } catch (error) {
       console.warn('Unable to capture location', error);
-      setMessage('Location unavailable. Check permission and try again.');
+      setMessage('Location unavailable. Add a landmark in the description or try again.');
     }
   }
 
-  async function handleAttachPhoto() {
+  async function handleAttachPhoto(file) {
     setMessage('');
+    setReadingPhoto(true);
     try {
-      const photo = await capturePhoto();
-      setPhotoDataUrl(photo.dataUrl);
-      setPhotoStatus(photo.dataUrl ? 'Photo attached' : 'Open on a phone to add a camera photo');
+      const dataUrl = file ? await readEvidencePhoto(file) : (await capturePhoto()).dataUrl;
+      if (dataUrl) {
+        setPhotoDataUrl(dataUrl);
+        setPhotoStatus('Photo attached');
+      }
     } catch (error) {
       console.warn('Unable to attach photo', error);
-      setMessage('Camera unavailable. Check permission and try again.');
+      setMessage(file ? 'Unable to read this image. Choose a different photo.' : 'Camera unavailable. Check permission and try again.');
+    } finally {
+      setReadingPhoto(false);
     }
   }
 
   async function handleSubmit() {
-    if (submittingRef.current) return;
+    if (submittingRef.current || readingPhoto) return;
 
     submittingRef.current = true;
     setSubmitting(true);
@@ -238,7 +249,7 @@ export default function App() {
       setHcpMessage(
         result.checked
           ? 'You will be prompted here when a new version is ready.'
-          : 'Updates can be checked from mobile builds.'
+          : 'Updates can be checked from native builds.'
       );
     } catch (error) {
       console.warn('HCP check failed', error);
@@ -249,6 +260,12 @@ export default function App() {
   }
 
   async function handleInstallHcpUpdate() {
+    if (hcpUpdateVersion === HCP_PREVIEW_VERSION) {
+      setHcpPromptOpen(false);
+      setHcpUpdateVersion(null);
+      setHcpMessage('Update preview complete.');
+      return;
+    }
     setInstallingHcp(true);
     try {
       await applyHcpUpdate();
@@ -260,7 +277,7 @@ export default function App() {
   }
 
   function previewHcpUpdate() {
-    setHcpUpdateVersion(HCP_PREVIEW_VERSION);
+    setHcpUpdateVersion((version) => version || HCP_PREVIEW_VERSION);
     setHcpPromptOpen(true);
     setHcpMessage('Previewing the update prompt.');
   }
@@ -283,11 +300,12 @@ export default function App() {
   }
 
   return (
-    <F7App name="Civic Snap" theme="auto">
+    <F7App name="Civic Snap" theme="auto" className={wideNavigation ? 'no-swipe-panel' : undefined}>
       <AppMenu
         currentView={view}
-        opened={wideNavigation || menuOpen}
+        opened={menuOpen}
         persistent={wideNavigation}
+        onOpen={() => setMenuOpen(true)}
         onClose={() => setMenuOpen(false)}
         onNavigate={navigate}
       />
@@ -313,6 +331,8 @@ export default function App() {
             message={message}
             photoStatus={photoStatus}
             submitting={submitting}
+            readingPhoto={readingPhoto}
+            useFilePicker={!Capacitor.isNativePlatform() || !Capacitor.isPluginAvailable('Camera')}
             onChange={(patch) => setForm((current) => ({ ...current, ...patch }))}
             onUseLocation={handleUseLocation}
             onAttachPhoto={handleAttachPhoto}
@@ -327,7 +347,8 @@ export default function App() {
             report={selectedReport}
             message={message}
             onBack={() => navigate('home')}
-            onScheduleFollowUp={handleScheduleFollowUp}
+            onScheduleFollowUp={Capacitor.getPlatform() === 'electron' && !Capacitor.isPluginAvailable('LocalNotifications')
+              ? undefined : handleScheduleFollowUp}
             onShareReport={handleShareReport}
           />
         )}

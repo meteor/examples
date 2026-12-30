@@ -7,7 +7,7 @@ const { getAppConfig } = require('./app-config');
 const { ensureCapacitorWebDir, prepareNativeProject } = require('./native-project');
 
 const EXAMPLES_ROOT = path.resolve(__dirname, '..', '..');
-const PLATFORMS = new Set(['android', 'ios']);
+const PLATFORMS = new Set(['android', 'ios', 'electron']);
 
 function optionValue(tokens, index, optionName) {
   const value = tokens[index + 1];
@@ -82,6 +82,7 @@ function parseArgs(argv) {
   }
   options.appName = positionals[0] || null;
   options.platform = positionals[1] || null;
+  if (options.platform === 'capacitor:electron') options.platform = 'electron';
 
   if (options.help) return options;
   if (!options.appName) throw new Error('App is required');
@@ -123,7 +124,8 @@ function resolveRuntime(args, {
   return {
     checkoutDir,
     meteorBin,
-    expectedBranch: args.expectedBranch || env.METEOR_CAPACITOR_BRANCH || 'capacitor-integration',
+    expectedBranch: args.expectedBranch || env.METEOR_CAPACITOR_BRANCH ||
+      (args.platform === 'electron' ? 'capacitor-electron' : 'capacitor-integration'),
     localPackageDirs: [
       path.join(checkoutDir, 'npm-packages', 'meteor-capacitor'),
       path.join(checkoutDir, 'npm-packages', 'meteor-rspack'),
@@ -171,7 +173,7 @@ function buildCommandPlan(args, runtime, app, {
       args: ['add-platform', args.platform],
       cwd: app.sourceDir,
     });
-  } else if (!nativeProjectPresent) {
+  } else if (!nativeProjectPresent && args.platform !== 'electron') {
     plan.push({
       label: 'prepare-capacitor-add',
       action: 'ensure-capacitor-web-dir',
@@ -194,14 +196,16 @@ function buildCommandPlan(args, runtime, app, {
       },
     });
   }
-  plan.push({
-    label: 'prepare-native',
-    action: 'prepare-native',
-    app,
-    platform: args.platform,
-    cwd: app.sourceDir,
-    display: `prepare native settings for ${appName} ${args.platform}`,
-  });
+  if (args.platform !== 'electron') {
+    plan.push({
+      label: 'prepare-native',
+      action: 'prepare-native',
+      app,
+      platform: args.platform,
+      cwd: app.sourceDir,
+      display: `prepare native settings for ${appName} ${args.platform}`,
+    });
+  }
   plan.push({
     label: 'run',
     command: runtime.meteorBin,
@@ -308,7 +312,7 @@ async function spawnStep(step, {
       }
       return await spawnStep({
         command: step.meteorBin,
-        args: ['npm', 'install', '--no-audit', '--no-fund', '--no-save', '--package-lock=false', ...archives],
+        args: ['npm', 'install', '--no-audit', '--no-fund', '--no-save', ...archives],
         cwd: step.cwd,
       }, options);
     } finally {
@@ -375,11 +379,11 @@ function usage() {
   npm run run:native:<app> -- <platform> [runner options] -- [meteor run options]
 
 Apps: stock-scanner, civic-snap, meteor-drop
-Platforms: android, ios
+Platforms: android, ios, electron (capacitor:electron)
 
 Runner options:
   --meteor-checkout <path>  Override adjacent Meteor checkout
-  --expected-branch <name>  Override expected capacitor-integration branch
+  --expected-branch <name>  Override capacitor-integration (mobile) or capacitor-electron (desktop)
   --skip-branch-check       Allow an alternate or detached checkout
   --skip-install            Skip meteor npm install
   --skip-link               Use declared npm packages instead of checkout packages

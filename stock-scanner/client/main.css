@@ -46,6 +46,37 @@ textarea {
   background: #f1f4f2;
 }
 
+.app-main {
+  container: audit / inline-size;
+}
+
+.inventory-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.sku-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sku-entry .MuiTextField-root {
+  flex: 1 1 12rem;
+}
+
+@media (max-width: 599px) {
+  .sku-entry {
+    flex-direction: column;
+  }
+
+  .sku-entry .MuiTextField-root {
+    flex: none;
+  }
+}
+
 .app-bar {
   padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid rgba(24, 35, 30, 0.12);
@@ -628,7 +659,7 @@ textarea {
   background: #fffefb;
 }
 
-@media (min-width: 800px) {
+@container audit (min-width: 760px) {
   .app-content {
     padding: 28px 28px 48px;
   }
@@ -649,6 +680,10 @@ textarea {
 
   .shift-stats {
     grid-column: 1 / -1;
+  }
+
+  .inventory-workspace {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 }
 

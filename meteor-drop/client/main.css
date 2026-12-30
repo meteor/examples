@@ -907,6 +907,7 @@ button:disabled:not(.meteor-board__column-target) { opacity: 0.64; filter: satur
 @media (min-width: 900px) {
   .app-shell[data-view] { --dock: 0px; }
   .app-shell__tabbar { display: none; }
+  .app-shell[data-view="play"] .sky::before { width: 18vw; left: 1%; }
 
   .app-shell__rail {
     position: fixed;
@@ -941,6 +942,64 @@ button:disabled:not(.meteor-board__column-target) { opacity: 0.64; filter: satur
 
   .app-shell:not([data-view="match"]) .app-shell__content { padding-inline: 9rem; }
   .hcp-update-reminder { bottom: calc(1rem + var(--bottom)); }
+}
+
+/* Leave the board in view alongside the turn, players and match controls. */
+@media (min-width: 900px) and (min-height: 641px) {
+  .app-shell[data-view="match"] {
+    --board-width: min(52vw, 42rem, 110dvh - 11rem);
+    --stage-width: min(100vw - 2rem, 31rem + var(--board-width));
+    --stage-gap: clamp(1.5rem, 5vw, 5rem);
+    --player-width: calc(var(--stage-width) - var(--board-width) - var(--stage-gap));
+  }
+
+  .match-stage {
+    width: min(100%, var(--stage-width));
+    grid-template-columns: minmax(0, 1fr) var(--board-width);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    gap: 1.3rem var(--stage-gap);
+  }
+
+  .match-stage .wordmark { display: flex; width: 100%; align-self: end; }
+  .match-stage__header h1 { font-size: clamp(2.6rem, 4vw, 4rem); }
+  .match-player { gap: 0.3rem; }
+  .match-player .sprite { width: min(4.5vw, 3.5rem); }
+  .match-stage__return { align-self: start; }
+  .match-stage__footer { margin-top: 0; }
+  .meteor-board-frame { grid-row: 1 / 6; grid-column: 2; }
+  .meteor-board__column-targets { margin-inline: 2%; }
+  .app-shell[data-view="match"] .sky::before { width: 15vw; top: 8%; left: 1%; }
+  .app-shell[data-view="match"] .sky::after { top: 12%; right: 55%; width: 4vw; }
+
+  /* The result sits over the player panel so all four winning pieces stay visible. */
+  .match-result-frame {
+    width: var(--player-width);
+    left: calc((100vw - var(--stage-width)) / 2);
+    top: 53%;
+    translate: 0 -50%;
+    border-radius: 14px;
+  }
+  .match-result { border-radius: 14px; padding: 1rem; }
+  .match-result h2 { font-size: min(3vw, 2.4rem); }
+  .match-result__actions { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1050px) and (min-height: 531px) {
+  .app-shell[data-view="play"] .app-shell__content { padding-right: 3rem; padding-left: 11rem; }
+  .app-shell[data-view="play"] .sky::before { top: 9%; width: min(19vw, 37dvh); }
+  .app-shell[data-view="play"] .sky::after { top: 18%; }
+  .play-home {
+    width: min(100%, 78rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: clamp(1.5rem, 6dvh, 3.5rem) 2rem;
+  }
+  .play-home header { align-self: end; }
+  .play-home__tagline { margin-top: 0.9rem; font-size: min(2.25vw, 1.7rem); }
+  .play-home__actions { align-self: start; gap: 1.25rem; }
+  .play-home__actions .primary-action { min-height: 72px; font-size: 2.5rem; }
+  .live-match-actions button { min-height: 58px; font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+  .meteor-drop-art { grid-column: 2; grid-row: 1 / 3; width: min(58%, 65dvh); }
 }
 
 @media (prefers-reduced-motion: reduce) {

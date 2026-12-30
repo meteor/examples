@@ -1,6 +1,9 @@
 _build/native-dev/
 _build/native-prod/
+_build/electron-dev/
+_build/electron-prod/
 android/
+electron/
 ios/
 test-results/
 playwright-report/
