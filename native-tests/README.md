@@ -42,7 +42,7 @@ npm run run:native:meteor-drop -- electron
 
 Run one command at a time, or pass `-- --port 3100` to use another port.
 The launcher packs `@meteorjs/capacitor@0.2.0-alpha.3` and
-`@meteorjs/rspack@3.1.0-beta.0` from the checkout and installs them without saving
+`@meteorjs/rspack@3.1.0-beta.3` from the checkout and installs them without saving
 tarball paths. Run the launcher again after `npm ci`. A registry-only
 install does not supply the desktop bridge. The app locks Capacitor 9.0.0
 and the Capawesome adapter 0.2.3; its `electron/` project locks Electron
