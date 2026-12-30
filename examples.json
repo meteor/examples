@@ -122,6 +122,28 @@
     "meteorVersion": "3.6.1"
   },
   {
+    "title": "Meteor Sweep",
+    "slug": "meteor-sweep",
+    "demo": null,
+    "tutorial": null,
+    "repository": "meteor/examples",
+    "repositoryUrl": "https://github.com/meteor/examples/tree/main/meteor-sweep",
+    "isInternal": true,
+    "internalPath": "meteor-sweep",
+    "why": "One puzzle game for desktop, Android, iOS and the browser with offline solo play, live co-op and round recovery across Hot Code Push",
+    "stack": [
+      "Meteor",
+      "Rspack",
+      "React",
+      "Tauri",
+      "MongoDB",
+      "Playwright",
+      "Maestro"
+    ],
+    "lastUpdatedAt": "Dec/14/2026",
+    "meteorVersion": "3.6.1"
+  },
+  {
     "title": "Parties",
     "slug": "parties",
     "demo": "https://parties.sandbox.galaxycloud.app",

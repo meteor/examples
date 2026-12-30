@@ -1,0 +1,7 @@
+src-tauri/
+test-results/
+playwright-report/
+scripts/
+tests/
+e2e/
+playwright.config.mjs

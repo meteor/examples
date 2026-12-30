@@ -1,0 +1,14 @@
+appId: com.meteor.examples.sweep
+---
+# Continue online.yaml after deploying client v2. Never relaunch the shell here.
+- runFlow:
+    file: system.yaml
+    env:
+      VERSION: "v2"
+- assertVisible: "Room ${ROOM}"
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: ".*Share code ${ROOM}.*"
+    timeout: 120000
+- assertVisible: "Row .*flag"
+- assertVisible: "Scan.*0"

@@ -1,0 +1,26 @@
+appId: com.meteor.examples.sweep
+---
+# Start with a new session, keeping the installed program and update cache.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Online"
+    timeout: 90000
+- assertNotVisible: "Toggle fullscreen"
+- runFlow:
+    file: system.yaml
+    env:
+      VERSION: "v1"
+- tapOn: "Close"
+- tapOn: "Co-op"
+- tapOn: "Create room"
+- extendedWaitUntil:
+    visible: ".*Share code.*"
+    timeout: 30000
+- tapOn: "Scan.*1"
+- extendedWaitUntil:
+    visible: "Scan.*0"
+    timeout: 15000
+- tapOn: "Online"
+- assertVisible: "Room [A-Z2-9]{6}"
+- tapOn: "Close"

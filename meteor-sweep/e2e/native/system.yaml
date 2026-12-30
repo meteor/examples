@@ -1,0 +1,18 @@
+appId: com.meteor.examples.sweep
+---
+# A reload closes the panel. This also handles a cached v2 returning to v1
+# on the next run. Only retry observation, never room creation or a move.
+- retry:
+    maxRetries: 3
+    commands:
+      - extendedWaitUntil:
+          visible: "Online"
+          timeout: 30000
+      - tapOn: "Online"
+      - extendedWaitUntil:
+          visible: "${VERSION}"
+          timeout: 10000
+      - assertVisible: "Tauri ${PLATFORM}"
+      # getVersion() goes through the Tauri IPC capability, not the web manifest.
+      - assertVisible: '1\.0\.0'
+      - assertVisible: "Connected"
